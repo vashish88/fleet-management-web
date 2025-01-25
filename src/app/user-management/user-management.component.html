@@ -1,0 +1,154 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+    <h2>User Management</h2>
+    <div class="row">
+        <div class="col-lg-6">
+            <h5><b>Add New User</b></h5>
+            <form [formGroup]="profileForm">
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label" >Name</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="name">
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Email</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="staticEmail2" >
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Phone Number</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="staticEmail2" >
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Unit</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <select class="form-control form-input" name="" id="">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Username</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="username" >
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Password</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="password" >
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label">Access Roles</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <select class="form-control form-input" name="" id="">
+                            <option value="">Administrator</option>
+                            <option value="">Operator</option>
+                        </select>
+                    </div>
+                </div>
+
+            </form>
+            <button class="btn btn-primary btn-register">Register</button>
+        </div>
+        <div class="col-lg-6">
+            <h5><b>USER LIST</b></h5>
+            <div class="input-group search-container">
+                <input type="text" class="form-control bg-white border-1 small search-bar" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
+                <div class="input-group-append">
+                    <button class="btn-search" type="button">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+                <br>
+            </div>
+            <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th scope="col">USER</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Password</th>
+                    <th scope="col">Roles</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td scope="row">Al Waleed</td>
+                    <td>Al</td>
+                    <td>*********</td>
+                    <td>Administrator</td>
+                    <td>HQ</td>
+                    <td><a href="">Modify</a></td>
+                  </tr>
+                  <tr>
+                    <td scope="row">Adam</td>
+                    <td>Ad</td>
+                    <td>*********</td>
+                    <td>Operator</td>
+                    <td>HQ</td>
+                    <td><a href="">Modify</a></td>
+                  </tr>
+                  <tr>
+                    <td scope="row">Mohammed</td>
+                    <td>Mo</td>
+                    <td>*********</td>
+                    <td>Operator</td>
+                    <td>Region</td>
+                    <td><a href="">Modify</a></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row">
+                <div class="col-lg-6">
+                    <div class="select-row">
+                        <span>Number of rows</span>
+                        <select name="" class="form-control form-input" id="">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="pagination">
+                        <span><i class="bi bi-chevron-bar-left"></i></span>
+                        <span><i class="bi bi-chevron-left"></i></span>
+                        <span>1</span>
+                        <span><i class="bi bi-chevron-right"></i></span>
+                        <span><i class="bi bi-chevron-bar-right"></i></span>
+                      </div>
+                </div>
+              </div>
+        </div>
+    </div>
+</div>

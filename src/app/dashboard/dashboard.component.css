@@ -1,0 +1,20 @@
+
+ul {
+    list-style: none;
+  }
+
+  ul li a{
+    text-decoration: underline;
+    color: black;
+    }
+
+  .dashboard-title {
+    font-weight: 600;
+    color: #921D1F !important;
+    font-size: 23px;
+    text-decoration: underline;
+  }
+
+  .menu {
+    padding: 5%;
+  }

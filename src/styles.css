@@ -1,1 +1,102 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('css/main.min.css');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+body {
+    font-family: "Varela", sans-serif;
+    background-color: #fefefe !important;
+    color: black
+}
+.btn-primary {
+    background-color: #921D1F;
+    border-color: #921D1F;
+}
+
+.btn-primary:hover {
+    background-color: #921D1F;
+}
+
+#wrapper {
+    min-height: 100vh;
+}
+
+#wrapper #content-wrapper {
+    background-color: #fefefe !important;
+}
+
+.bg-main {
+    background-color: #921D1F;
+}
+
+.topbar.navbar-top .navbar-nav .nav-item .nav-link {
+    color: #F9E7A8;
+}
+
+.login-form {
+    padding-top: 10%;
+    padding-left: 40%;
+    padding-right: 40%;
+}
+
+.form-label {
+    vertical-align: sub;
+    border-bottom: 1px solid;
+    height: 33px;
+    width: 100%;
+}
+
+.form-input {
+    border: none;
+    border-bottom: 1px solid;
+    border-radius: 0px;
+    transition: none;
+}
+
+.nav-bar-second {
+    border-bottom: 2px solid #dedede
+}
+
+.g-3 {
+    margin-bottom: 10px;
+}
+.btn-search {
+    border: 3px solid #C6C6CD;
+    border-radius: 0px 10px 10px 0px;
+    border-left: 0px;
+    background-color: transparent;
+    color: #BEC7F4;
+}
+
+.search-container {
+    width: 50%;
+    float: right;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    background-color: transparent;
+    border: 3px solid #C6C6CD;
+    border-right: 0px;
+    border-radius: 10px;
+
+}
+
+.pagination {
+    display: flex;
+    float: right;
+}
+
+.pagination span {
+    padding: 10px;
+}
+
+.select-row {
+    display: -webkit-inline-flex;
+}
+
+.success-text {
+    color: #57B539;
+}
+
+.error-text {
+    color:#EF6060;
+}
