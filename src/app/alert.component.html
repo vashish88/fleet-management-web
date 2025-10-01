@@ -1,0 +1,5 @@
+<div *ngIf="alert" class="alert" [ngClass]="{'alert-success': alert.type === 'success', 'alert-error': alert.type === 'error', 'alert-info': alert.type === 'info', 'alert-warning': alert.type === 'warning'}">
+    <span>{{ alert.message }}</span>
+    <button (click)="clearAlert()">X</button>
+  </div>
+  

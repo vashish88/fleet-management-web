@@ -1,0 +1,4188 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+
+<div class="container-fluid" style="display: flex">
+  <!-- Sidebar menu -->
+  <div class="sidebar">
+    <h3>Categories</h3>
+    <ul>
+      <li *ngFor="let category of reportCategories">
+        <div
+          (click)="selectCategory(category)"
+          [class.active]="selectedCategory?.name === category.name"
+          class="category-item"
+          style="text-decoration: underline"
+        >
+          {{ category.name }}
+        </div>
+
+        <ul *ngIf="category.subcategories?.length">
+          <li
+            *ngFor="let sub of category.subcategories"
+            (click)="selectSubcategory(category, sub); $event.stopPropagation()"
+            [class.active]="selectedSubcategory?.name === sub.name"
+          >
+            {{ sub.name }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="content flex-grow-1 p-3">
+    <!-- Only display selected category -->
+
+    <div *ngIf="selectedCategory" style="display: grid">
+      <h3>{{ selectedSubcategory.name }}</h3>
+
+      <div class="table-scroll-wrapper">
+        <!-- Prestart Table -->
+        <div *ngIf="selectedSubcategory.name === 'Prestart'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Plate Number</label>
+              <input
+                class="form-control"
+                placeholder="Plate Number"
+                type="text"
+                [(ngModel)]="prestartPlate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Driver Name</label>
+              <input
+                class="form-control"
+                placeholder="Driver"
+                type="text"
+                [(ngModel)]="prestartDriver"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Date</label>
+              <input
+                class="form-control"
+                placeholder="Date"
+                type="date"
+                [(ngModel)]="prestartDate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button class="btn btn-primary mt-31" (click)="searchPrestart()">
+                Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadPrestart()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+
+          <br />
+          <table
+            class="maintenance-table table table-bordered table-striped table-sm"
+          >
+            <thead>
+              <tr>
+                <th colspan="6">Basic Info</th>
+                <th colspan="3">Time & Odometer</th>
+                <th colspan="6">Tires & Wheels</th>
+                <th colspan="6">Leaks & Lights</th>
+                <th colspan="10">Cab & Safety Equipment</th>
+                <th colspan="6">Gauges & Dashboard</th>
+                <th colspan="3">Final Checklist</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+              <tr>
+                <!-- Basic Info -->
+                <th>Report ID</th>
+                <th>Date</th>
+                <th>Driver</th>
+                <th>Vehicle Make</th>
+                <th>Plate Number</th>
+                <th>Site</th>
+
+                <!-- Time & Odometer -->
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Odometer End</th>
+
+                <!-- Tires -->
+                <th>Proper Inflation</th>
+                <th>Tread OK</th>
+                <th>Tire Damage</th>
+                <th>Lugs/Studs</th>
+                <th>Brakes OK</th>
+                <th>Tires OK</th>
+
+                <!-- Leaks & Lights -->
+                <th>Oil Leak</th>
+                <th>Hydraulic Leak</th>
+                <th>Axle Leak</th>
+                <th>Oil Lights</th>
+                <th>Hydraulic Lights</th>
+                <th>Axle Lights</th>
+
+                <!-- Cab & Safety -->
+                <th>Seat Belts</th>
+                <th>Mirrors Clear</th>
+                <th>Wipers</th>
+                <th>Horn</th>
+                <th>Exhaust</th>
+                <th>Noise</th>
+
+                <th>Fire Extinguisher</th>
+                <th>First Aid Kit</th>
+                <th>Reflective Triangle</th>
+                <th>Spare Fuses</th>
+
+                <!-- Gauges & Dashboard -->
+                <th>Fuel</th>
+                <th>Oil</th>
+                <th>Temperature</th>
+                <th>Air Gauge</th>
+                <th>Fan/Defroster</th>
+                <th>Pedals OK</th>
+
+                <!-- Final -->
+                <th>Vehicle OK</th>
+                <th>Out of Service</th>
+                <th>Defects Corrected</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of prestarts">
+                <!-- Basic Info -->
+                <td>{{ report.id }}</td>
+                <td>{{ report.inspection_date | date : "dd-MM-yyyy" }}</td>
+                <td>
+                  {{ report.user?.first_name }} {{ report.user?.last_name }}
+                </td>
+                <td>{{ report.vehicle?.make }}</td>
+                <td>{{ report.vehicle?.plate_number }}</td>
+                <td>{{ report.vehicle?.site_location ?? "N/A" }}</td>
+
+                <!-- Time & Odometer -->
+                <td>{{ report.start_time | date : "shortTime" }}</td>
+                <td>{{ report.end_time | date : "shortTime" }}</td>
+                <td>{{ report.ending_odometer ?? "N/A" }}</td>
+
+                <!-- Tires -->
+                <td>{{ report.properly_inflation ?? "N/A" }}</td>
+                <td>{{ report.adequate_tread ?? "N/A" }}</td>
+                <td>{{ report.tire_damage ?? "N/A" }}</td>
+                <td>{{ report.brakes_working ?? "N/A" }}</td>
+                <td>{{ report.brakes_working ?? "N/A" }}</td>
+                <td>{{ report.tires_ok ?? "N/A" }}</td>
+
+                <!-- Leaks & Lights -->
+                <td>{{ report.leaks_oil_transmission ?? "N/A" }}</td>
+                <td>{{ report.leaks_other_hydraulic_water ?? "N/A" }}</td>
+                <td>{{ report.leaks_huns_axle_seats ?? "N/A" }}</td>
+                <td>{{ report.lights_oil_transmission ?? "N/A" }}</td>
+                <td>{{ report.lights_other_hydraulic_water ?? "N/A" }}</td>
+                <td>{{ report.lights_huns_axle_seats ?? "N/A" }}</td>
+
+                <!-- Cab & Safety -->
+                <td>{{ report.seat_belts ?? "N/A" }}</td>
+                <td>{{ report.mirrors_clear_no_defects ?? "N/A" }}</td>
+                <td>{{ report.windshield_wipers ?? "N/A" }}</td>
+                <td>{{ report.horn ?? "N/A" }}</td>
+                <td>{{ report.exhaust_system ?? "N/A" }}</td>
+                <td>{{ report.noise_other ?? "N/A" }}</td>
+
+                <td>{{ report.fire_extinguisher ?? "N/A" }}</td>
+                <td>{{ report.first_aid_kit ?? "N/A" }}</td>
+                <td>{{ report.reflective_triangle ?? "N/A" }}</td>
+                <td>{{ report.spare_fuses ?? "N/A" }}</td>
+
+                <!-- Gauges & Dashboard -->
+                <td>{{ report.fuel ?? "N/A" }}</td>
+                <td>{{ report.oil ?? "N/A" }}</td>
+                <td>{{ report.temperature ?? "N/A" }}</td>
+                <td>{{ report.air_gauge ?? "N/A" }}</td>
+                <td>{{ report.fan_defroster ?? "N/A" }}</td>
+                <td>{{ report.pedal_conditions ?? "N/A" }}</td>
+
+                <!-- Final Checklist -->
+                <td>
+                  {{
+                    report.condition_of_vehicle_acceptable === true
+                      ? "Yes"
+                      : report.condition_of_vehicle_acceptable === false
+                      ? "No"
+                      : "N/A"
+                  }}
+                </td>
+                <td>
+                  {{
+                    report.vehicle_is_out_of_service === true
+                      ? "Yes"
+                      : report.vehicle_is_out_of_service === false
+                      ? "No"
+                      : "N/A"
+                  }}
+                </td>
+                <td>
+                  {{
+                    report.noted_defects_have_been_corrected === true
+                      ? "Yes"
+                      : report.noted_defects_have_been_corrected === false
+                      ? "No"
+                      : "N/A"
+                  }}
+                </td>
+
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openPrestartModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Maintenance Table -->
+        <div *ngIf="selectedSubcategory.name === 'Maintenance Inspection'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Start Date</label>
+              <input
+                class="form-control"
+                placeholder="Start Date"
+                type="date"
+                [(ngModel)]="maintenanceStart"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Finish Date</label>
+              <input
+                class="form-control"
+                placeholder="Finish Date"
+                type="date"
+                [(ngModel)]="maintenanceEnd"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Asset Number</label>
+              <input
+                class="form-control"
+                placeholder="Asset Number"
+                type="text"
+                [(ngModel)]="maintenaceAssetNumber"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button
+                class="btn btn-primary mt-31"
+                (click)="searchMaintenace()"
+              >
+                Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadMaintenance()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <br />
+          <table class="table table-bordered table-striped table-sm">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Asset Number</th>
+                <th>Start Date</th>
+                <th>Finish Date</th>
+                <th>Start Time</th>
+                <th>Finish Time</th>
+                <th>Engine Hour</th>
+                <th>Technician 1</th>
+                <!-- <th>Technician 2</th>
+                <th>Technician 3</th> -->
+                <th>Backlogs Completed</th>
+                <th>Walk Around Inspection</th>
+                <th>Work Area Cleaned</th>
+                <th>Additional Comments</th>
+                <!-- Add each inspection field header -->
+                <th>Inspect for Oil Leaks</th>
+                <th>Wash the Machine</th>
+                <th>Warm Up Machine</th>
+                <th>Take Engine Oil Sample</th>
+                <th>Change Air Cleaner Element</th>
+                <th>Change Engine Oil & Filter</th>
+                <th>Inspect Engine for Oil Leaks</th>
+                <th>Check All Drive Belts</th>
+                <th>Change Fuel Filters</th>
+                <th>Check Air Compressor</th>
+                <th>Check Air Duct Connections</th>
+                <th>Check Coolant System</th>
+                <th>Inspect Radiator Core</th>
+                <th>Check Exhaust System</th>
+                <th>Check Intake/Exhaust Manifolds</th>
+                <th>Check King Pin</th>
+                <th>Check Greasing 5th Wheel</th>
+                <th>Check Hydraulic Retarder</th>
+                <th>Check Electromagnetic</th>
+                <th>Change Air Dryer Filter</th>
+                <th>Check Brake Fluid</th>
+                <th>Check Brake Pedal Stroke</th>
+                <th>Check Brake Pipe Hoses</th>
+                <th>Check Brake Shoe Lining</th>
+                <th>Drain Air Tanks</th>
+                <th>Check Park Service Brakes</th>
+                <th>Check Cab Mountings</th>
+                <th>Check Cab Tilt Pump</th>
+                <th>Cabin Clean/Tidy</th>
+                <th>Check Clutch System</th>
+                <th>Check Rear/Inter Differential Gear Oil</th>
+                <th>Check Tyre Pressure</th>
+                <th>Check Wheel Bearings</th>
+                <th>Check Wheel Nuts/Bolts</th>
+                <th>Check Tyre Condition</th>
+                <th>Check Gear Control Mechanism</th>
+                <th>Check Transmission Transfer Case Oil</th>
+                <th>Check Transmission Oil Leaks</th>
+                <th>Check Lights/Horn/Windshield</th>
+                <th>Check Battery Terminals</th>
+                <th>Check Alternator/Starter</th>
+                <th>Check Air Leaks Suspension</th>
+                <th>Check Levelling Valves</th>
+                <th>Check Leaf Spring U-Bolts</th>
+                <th>Check Shock Absorber Mounting</th>
+                <th>Check Fuel Tank Pipes</th>
+                <th>Drain Water Trap Clean</th>
+                <th>Check Knuckles Front Axle</th>
+                <th>Check King Pins</th>
+                <th>Check Power Steering Fluid</th>
+                <th>Inspect Steering Wheel</th>
+                <th>Inspect Ball Stud</th>
+                <th>Grease All Nipples</th>
+                <th>Inspect Front Axle</th>
+                <th>Check Front Suspension</th>
+                <th>Check Shock Absorber Mounting Leakage</th>
+                <th>Check Propeller Shaft Joints</th>
+                <th>Check Propeller Shaft Bearing</th>
+                <th>Check Suspension Mountings</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of maintenances">
+                <td>{{ report.id }}</td>
+                <td>{{ report.asset.obu_id }}</td>
+                <td>{{ report.start_date }}</td>
+                <td>{{ report.finish_date }}</td>
+                <td>{{ report.start_time | timeFormat }}</td>
+                <td>{{ report.finish_time | timeFormat }}</td>
+                <td>{{ report.engine_hour }}</td>
+                <td>{{ report.maintenance_technician_name_1 }}</td>
+                <!-- <td>{{ report.maintenance_technician_name_2 }}</td>
+                <td>{{ report.maintenance_technician_name_3 }}</td> -->
+                <td>{{ report.backlogs_completed }}</td>
+                <td>{{ report.walk_around_inspection }}</td>
+                <td>{{ report.work_area_cleaned }}</td>
+                <td>{{ report.additional_comments }}</td>
+
+                <!-- Inspection task fields -->
+                <td>{{ report.inspect_for_oil_leaks | inspectionStatus }}</td>
+                <td>{{ report.wash_the_machine | inspectionStatus }}</td>
+                <td>{{ report.warm_up_machine | inspectionStatus }}</td>
+                <td>{{ report.take_engine_oil_sample | inspectionStatus }}</td>
+                <td>
+                  {{ report.change_air_cleaner_element | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.change_engine_oil_and_filter | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.inspect_engine_for_oil_leaks | inspectionStatus }}
+                </td>
+                <td>{{ report.check_all_drive_belts | inspectionStatus }}</td>
+                <td>{{ report.change_fuel_filters | inspectionStatus }}</td>
+                <td>{{ report.check_air_compressor | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_air_duct_connections | inspectionStatus }}
+                </td>
+                <td>{{ report.check_coolant_system | inspectionStatus }}</td>
+                <td>{{ report.inspect_radiator_core | inspectionStatus }}</td>
+                <td>{{ report.check_exhaust_system | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_intake_exhaust_manifolds | inspectionStatus }}
+                </td>
+                <td>{{ report.check_king_pin | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_greasing_5th_wheel | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_hydraulic_retarder | inspectionStatus }}
+                </td>
+                <td>{{ report.check_electromagnetic | inspectionStatus }}</td>
+                <td>{{ report.change_air_dryer_filter | inspectionStatus }}</td>
+                <td>{{ report.check_brake_fluid | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_brake_pedal_stroke | inspectionStatus }}
+                </td>
+                <td>{{ report.check_brake_pipe_hoses | inspectionStatus }}</td>
+                <td>{{ report.check_brake_shoe_lining | inspectionStatus }}</td>
+                <td>{{ report.check_drain_air_tanks | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_park_service_brakes | inspectionStatus }}
+                </td>
+                <td>{{ report.check_cab_mountings | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_hydraulic_cab_tilt_pump | inspectionStatus }}
+                </td>
+                <td>{{ report.cabin_clean_tidy | inspectionStatus }}</td>
+                <td>{{ report.check_clutch_system | inspectionStatus }}</td>
+                <td>
+                  {{
+                    report.check_rear_inter_differential_gear_oil
+                      | inspectionStatus
+                  }}
+                </td>
+                <td>{{ report.check_tyre_pressure | inspectionStatus }}</td>
+                <td>{{ report.check_wheel_bearings | inspectionStatus }}</td>
+                <td>{{ report.check_wheel_nuts_bolts | inspectionStatus }}</td>
+                <td>{{ report.check_tyre_condition | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_gear_control_mechanism | inspectionStatus }}
+                </td>
+                <td>
+                  {{
+                    report.check_transmission_transfer_case_oil
+                      | inspectionStatus
+                  }}
+                </td>
+                <td>
+                  {{ report.check_transmission_oil_leaks | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_lights_horn_windshield | inspectionStatus }}
+                </td>
+                <td>{{ report.check_battery_terminals | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_alternator_starter | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_air_leaks_suspension | inspectionStatus }}
+                </td>
+                <td>{{ report.check_levelling_valves | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_leaf_spring_u_bolts | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_shock_absorber_mounting | inspectionStatus }}
+                </td>
+                <td>{{ report.check_fuel_tank_pipes | inspectionStatus }}</td>
+                <td>{{ report.drain_water_trap_clean | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_knuckles_front_axle | inspectionStatus }}
+                </td>
+                <td>{{ report.check_king_pins | inspectionStatus }}</td>
+                <td>
+                  {{ report.check_power_steering_fluid | inspectionStatus }}
+                </td>
+                <td>{{ report.inspect_steering_wheel | inspectionStatus }}</td>
+                <td>{{ report.inspect_ball_stud | inspectionStatus }}</td>
+                <td>
+                  {{ report.grease_all_grease_nipples | inspectionStatus }}
+                </td>
+                <td>{{ report.inspect_front_axle | inspectionStatus }}</td>
+                <td>{{ report.check_front_suspension | inspectionStatus }}</td>
+                <td>
+                  {{
+                    report.check_shock_absorber_mounting_leakage
+                      | inspectionStatus
+                  }}
+                </td>
+                <td>
+                  {{ report.check_propeller_shaft_joints | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_propeller_shaft_bearing | inspectionStatus }}
+                </td>
+                <td>
+                  {{ report.check_suspension_mountings | inspectionStatus }}
+                </td>
+                <td>{{ report.created_at | date : "dd/MM/yyyy HH:mm" }}</td>
+                <td>{{ report.updated_at | date : "dd/MM/yyyy HH:mm" }}</td>
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openMaintenanceInspectionModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Monthly Asset Table -->
+        <div *ngIf="selectedSubcategory.name === 'Monthly Asset Verification'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Date</label>
+              <input
+                class="form-control"
+                placeholder="Date"
+                type="date"
+                [(ngModel)]="verificationDate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button
+                class="btn btn-primary mt-31"
+                (click)="searchVerification()"
+              >
+                Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadMonthlyAssets()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <br />
+          <table class="table table-bordered table-striped table-sm">
+            <thead>
+              <tr>
+                <th>Report ID</th>
+                <th>Date</th>
+                <th>Technician</th>
+                <th>Job Title</th>
+                <th>Site</th>
+                <th>Reviewed By</th>
+                <th>Prepared By</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of monthlyassets">
+                <td>{{ report.id }}</td>
+                <td>{{ report.created_at | date : "dd-MM-yyyy" }}</td>
+                <td>{{ report.name }}</td>
+                <td>{{ report.job_title }}</td>
+                <td>{{ report.site }}</td>
+                <td>{{ report.reviewed_by }}</td>
+                <td>{{ report.prepared_by }}</td>
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openAssetVerificationModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Job Card Table -->
+        <div *ngIf="selectedSubcategory.name === 'Job Card'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Date</label>
+              <input
+                class="form-control"
+                placeholder="Date"
+                type="date"
+                [(ngModel)]="jobCardDate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Asset Number</label>
+              <input
+                class="form-control"
+                placeholder="Asset Number"
+                type="text"
+                [(ngModel)]="jobCardAssetNumber"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button class="btn btn-primary mt-31" (click)="searchJobCard()">
+                Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadJobCard()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <br />
+          <table class="table table-bordered table-striped table-sm">
+            <thead>
+              <tr>
+                <th>Job Number</th>
+                <th>Date</th>
+                <th>Asset Number</th>
+                <th>Job Type</th>
+                <th>Type</th>
+                <th>Site</th>
+                <th>Hour Reading</th>
+                <th>Start Down</th>
+                <th>Release Time</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of jobcards">
+                <td>{{ report.job_number }}</td>
+                <td>{{ report.date | date : "dd-MM-yyyy" }}</td>
+                <td>{{ report.asset_number }}</td>
+                <td>{{ report.job_type }}</td>
+                <td>{{ report.type }}</td>
+                <td>{{ report.site }}</td>
+                <td>{{ report.hour_reading }}</td>
+                <td>{{ report.start_down | date : "dd-MM-yyyy HH:mm" }}</td>
+                <td>{{ report.release_time | date : "dd-MM-yyyy HH:mm" }}</td>
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openJobCardModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div *ngIf="selectedSubcategory.name === 'Work Order'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Date</label>
+              <input
+                class="form-control"
+                placeholder="Date"
+                type="date"
+                [(ngModel)]="workOrderDate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Asset Number</label>
+              <input
+                class="form-control"
+                placeholder="Asset Number"
+                type="text"
+                [(ngModel)]="workOrderAssetNumber"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button class="btn btn-primary mt-31" (click)="searchWorkOrder()">
+                Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadWorkOrder()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <br />
+          <table class="table table-bordered table-striped table-sm">
+            <thead>
+              <tr>
+                <th>Work Order Number</th>
+                <th>Date</th>
+                <th>Asset Number</th>
+                <th>Fleet Manager</th>
+                <th>Contract</th>
+                <th>Status Breakdown</th>
+                <th>Status Operational</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of workorders">
+                <td>{{ report.work_order_number }}</td>
+                <td>{{ report.date_time | date : "dd-MM-yyyy" }}</td>
+                <td>{{ report.asset.obu_id }}</td>
+                <td>
+                  {{ report.fleet_manager.first_name }}
+                  {{ report.fleet_manager.last_name }}
+                </td>
+                <td>
+                  {{ report.contract.name }} - {{ report.contract.location }}
+                </td>
+                <td>{{ report.status_breakdown == 1 ? "YES" : "NO" }}</td>
+                <td>{{ report.status_operational == 1 ? "YES" : "NO" }}</td>
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openWorkOrderModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div *ngIf="selectedSubcategory.name === 'Scheduler'">
+          <div class="row">
+            <div class="col-lg-3">
+              <label>Date</label>
+              <input
+                class="form-control"
+                placeholder="Date"
+                type="date"
+                [(ngModel)]="schedulerDate"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Driver Name</label>
+              <input
+                class="form-control"
+                placeholder="Driver"
+                type="text"
+                [(ngModel)]="schedulerDriver"
+              />
+            </div>
+            <div class="col-lg-3">
+              <label>Asset Number</label>
+              <input
+                class="form-control"
+                placeholder="Asset Number"
+                type="text"
+                [(ngModel)]="schedulerAssetNumber"
+              />
+            </div>
+            <div class="col-lg-3">
+              <button class="btn btn-primary mt-31" (click)="searchScheduler()">
+                Search
+              </button>
+
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="downloadScheduler()"
+              >
+                <i class="fa fa-download"></i>
+              </button>
+            </div>
+          </div>
+          <br />
+          <table class="table table-bordered table-striped table-sm">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Driver</th>
+                <th>Asset Number</th>
+                <th>Current PMODO</th>
+                <th>Next PMODO</th>
+                <th>Job Done</th>
+                <th class="sticky-column">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let report of schedulers">
+                <td>{{ report.date | date : "dd-MM-yyyy" }}</td>
+                <td>
+                  {{ report.driver.first_name }} {{ report.driver.last_name }}
+                </td>
+                <td>{{ report.asset.obu_id }}</td>
+                <td>{{ report.currentpmodo }}</td>
+                <td>{{ report.nextpmodo }}</td>
+                <td>{{ report.job_done }}</td>
+                <td class="sticky-column text-center">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    (click)="openSchedulerModal(report)"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  #reportDetailsModal
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="jobCardModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Job Card</h5>
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          (click)="closeModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Top-Level Fields -->
+        <div class="form-group">
+          <label>Job Number</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.job_number"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="jobReport.date"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Asset Number</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.asset_number"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Asset Number</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.asset_id"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Country</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.country"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Site</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.site"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Hour Reading</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="jobReport.hour_reading"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Job Type</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.job_type"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="jobReport.type"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Start Down</label>
+          <input
+            type="datetime-local"
+            class="form-control"
+            [(ngModel)]="jobReport.start_down"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Release Time</label>
+          <input
+            type="datetime-local"
+            class="form-control"
+            [(ngModel)]="jobReport.release_time"
+          />
+        </div>
+
+        <!-- Crew Members -->
+        <h6 class="mt-4">Crew Members</h6>
+        <div
+          *ngFor="let crew of jobReport.crew_members; let i = index"
+          class="mb-2"
+        >
+          <div class="form-row">
+            <div class="col">
+              <input
+                class="form-control"
+                placeholder="Name"
+                [(ngModel)]="crew.name"
+              />
+            </div>
+            <div class="col">
+              <input
+                class="form-control"
+                placeholder="Shift"
+                [(ngModel)]="crew.shift"
+              />
+            </div>
+            <div class="col">
+              <input
+                type="time"
+                class="form-control"
+                placeholder="Start Time"
+                [(ngModel)]="crew.start_time"
+              />
+            </div>
+            <div class="col">
+              <input
+                type="time"
+                class="form-control"
+                placeholder="End Time"
+                [(ngModel)]="crew.end_time"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Parts Used -->
+        <h6 class="mt-4">Parts Used</h6>
+        <div *ngFor="let part of jobReport.parts_used" class="mb-2">
+          <div class="form-row">
+            <div class="col">
+              <input
+                class="form-control"
+                placeholder="Part Number"
+                [(ngModel)]="part.part_number"
+              />
+            </div>
+            <div class="col">
+              <input
+                class="form-control"
+                placeholder="Description"
+                [(ngModel)]="part.part_description"
+              />
+            </div>
+            <div class="col">
+              <input
+                type="number"
+                class="form-control"
+                placeholder="Qty Required"
+                [(ngModel)]="part.qty_required"
+              />
+            </div>
+            <div class="col">
+              <input
+                type="number"
+                class="form-control"
+                placeholder="Qty Issued"
+                [(ngModel)]="part.qty_issued"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Tasks -->
+        <h6 class="mt-4">Job Tasks</h6>
+        <div *ngFor="let task of jobReport.job_tasks" class="mb-2">
+          <div class="form-group">
+            <input
+              class="form-control"
+              placeholder="Description"
+              [(ngModel)]="task.description"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="saveJobCard()">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  #reportPrestartModal
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="jobCardModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Prestart Report</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closePrestartModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Basic Info -->
+        <div class="mb-3">
+          <label>ID</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.id"
+            readonly
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Inspection Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="prestartReport.inspection_date"
+            name="inspection_date"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Inspector First Name</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.user.first_name"
+            name="user_first_name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Inspector Last Name</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.user.last_name"
+            name="user_last_name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Vehicle Make</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.vehicle.make"
+            name="vehicle_make"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Plate Number</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.vehicle.plate_number"
+            name="vehicle_plate_number"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Site Location</label>
+          <input
+            class="form-control"
+            [(ngModel)]="prestartReport.vehicle.site_location"
+            name="vehicle_site_location"
+          />
+        </div>
+
+        <!-- Time & Odometer -->
+        <div class="mb-3">
+          <label>Start Time</label>
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="prestartReport.start_time"
+            name="start_time"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>End Time</label>
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="prestartReport.end_time"
+            name="end_time"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Ending Odometer</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="prestartReport.ending_odometer"
+            name="ending_odometer"
+          />
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Properly Inflated</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="properly_inflation"
+                  id="properlyInflatedAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.properly_inflation"
+                />
+                <label class="form-check-label" for="properlyInflatedAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="properly_inflation"
+                  id="properlyInflatedPre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.properly_inflation"
+                />
+                <label class="form-check-label" for="properlyInflatedPre"
+                  >Pre</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="properly_inflation"
+                  id="properlyInflatedPost"
+                  value="post"
+                  [(ngModel)]="prestartReport.properly_inflation"
+                />
+                <label class="form-check-label" for="properlyInflatedPost"
+                  >Post</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Adequate Tread</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="adequate_tread"
+                  id="adequate_treadAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.adequate_tread"
+                />
+                <label class="form-check-label" for="adequate_treadAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="adequate_tread"
+                  id="adequate_treadPre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.adequate_tread"
+                />
+                <label class="form-check-label" for="adequate_treadPre"
+                  >Pre</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="adequate_tread"
+                  id="adequate_treadPost"
+                  value="post"
+                  [(ngModel)]="prestartReport.adequate_tread"
+                />
+                <label class="form-check-label" for="adequate_treadPost"
+                  >Post</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Tire Damage</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tire_damage"
+                  id="tire_damageAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.tire_damage"
+                />
+                <label class="form-check-label" for="tire_damageAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tire_damage"
+                  id="tire_damagePre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.tire_damage"
+                />
+                <label class="form-check-label" for="tire_damagePre">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tire_damage"
+                  id="tire_damagePost"
+                  value="post"
+                  [(ngModel)]="prestartReport.tire_damage"
+                />
+                <label class="form-check-label" for="tire_damagePost"
+                  >Post</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tires -->
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Lugs/Studs</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lugs_studs"
+                  id="lugs_studsAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.lugs_studs"
+                />
+                <label class="form-check-label" for="lugs_studsAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lugs_studs"
+                  id="lugs_studsPre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.lugs_studs"
+                />
+                <label class="form-check-label" for="lugs_studsPre">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lugs_studs"
+                  id="lugs_studsPost"
+                  value="post"
+                  [(ngModel)]="prestartReport.lugs_studs"
+                />
+                <label class="form-check-label" for="lugs_studsPost"
+                  >Post</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Brakes Working</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="tires_okAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okPre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="tires_okPre">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okPost"
+                  value="post"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="tires_okPost">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Brakes Working</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okAttention"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="lugs_studsAttention"
+                  >Attention Needed</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okPre"
+                  value="pre"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="tires_okPre">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="tires_ok"
+                  id="tires_okPost"
+                  value="post"
+                  [(ngModel)]="prestartReport.tires_ok"
+                />
+                <label class="form-check-label" for="tires_okPost">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Leaks Oil Transmission</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_oil_transmission"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.leaks_oil_transmission"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_oil_transmission"
+                  value="pre"
+                  [(ngModel)]="prestartReport.leaks_oil_transmission"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_oil_transmission"
+                  value="post"
+                  [(ngModel)]="prestartReport.leaks_oil_transmission"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Leaks Oil Transmission</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_other_hydraulic_water"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.leaks_other_hydraulic_water"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_other_hydraulic_water"
+                  value="pre"
+                  [(ngModel)]="prestartReport.leaks_other_hydraulic_water"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_other_hydraulic_water"
+                  value="post"
+                  [(ngModel)]="prestartReport.leaks_other_hydraulic_water"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Leaks Oil Transmission</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_huns_axle_seats"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.leaks_huns_axle_seats"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_huns_axle_seats"
+                  value="pre"
+                  [(ngModel)]="prestartReport.leaks_huns_axle_seats"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="leaks_huns_axle_seats"
+                  value="post"
+                  [(ngModel)]="prestartReport.leaks_huns_axle_seats"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Leaks & Lights -->
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Lights Oil Transmission</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_oil_transmission"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.lights_oil_transmission"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_oil_transmission"
+                  value="pre"
+                  [(ngModel)]="prestartReport.lights_oil_transmission"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_oil_transmission"
+                  value="post"
+                  [(ngModel)]="prestartReport.lights_oil_transmission"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Lights Oil Transmission</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="pre"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="post"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block"
+                >Lights Other Hydraulic/Water</label
+              >
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="pre"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_other_hydraulic_water"
+                  value="post"
+                  [(ngModel)]="prestartReport.lights_other_hydraulic_water"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Lights Huns Axle Seats</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_huns_axle_seats"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.lights_huns_axle_seats"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_huns_axle_seats"
+                  value="pre"
+                  [(ngModel)]="prestartReport.lights_huns_axle_seats"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="lights_huns_axle_seats"
+                  value="post"
+                  [(ngModel)]="prestartReport.lights_huns_axle_seats"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Seat Belts</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="seat_belts"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.seat_belts"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="seat_belts"
+                  value="pre"
+                  [(ngModel)]="prestartReport.seat_belts"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="seat_belts"
+                  value="post"
+                  [(ngModel)]="prestartReport.seat_belts"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Mirrors Clear/No Defects</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="mirrors_clear_no_defects"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.mirrors_clear_no_defects"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="mirrors_clear_no_defects"
+                  value="pre"
+                  [(ngModel)]="prestartReport.mirrors_clear_no_defects"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="mirrors_clear_no_defects"
+                  value="post"
+                  [(ngModel)]="prestartReport.mirrors_clear_no_defects"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Windshield Wipers</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="windshield_wipers"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.windshield_wipers"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="windshield_wipers"
+                  value="pre"
+                  [(ngModel)]="prestartReport.windshield_wipers"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="windshield_wipers"
+                  value="post"
+                  [(ngModel)]="prestartReport.windshield_wipers"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Horn</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="horn"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.horn"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="horn"
+                  value="pre"
+                  [(ngModel)]="prestartReport.horn"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="horn"
+                  value="post"
+                  [(ngModel)]="prestartReport.horn"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Exhaust System</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="exhaust_system"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.exhaust_system"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="exhaust_system"
+                  value="pre"
+                  [(ngModel)]="prestartReport.exhaust_system"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="exhaust_system"
+                  value="post"
+                  [(ngModel)]="prestartReport.exhaust_system"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Noise Other</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="noise_other"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.noise_other"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="noise_other"
+                  value="pre"
+                  [(ngModel)]="prestartReport.noise_other"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="noise_other"
+                  value="post"
+                  [(ngModel)]="prestartReport.noise_other"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Fuel</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fuel"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.fuel"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fuel"
+                  value="pre"
+                  [(ngModel)]="prestartReport.fuel"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fuel"
+                  value="post"
+                  [(ngModel)]="prestartReport.fuel"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Oil</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="oil"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.oil"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="oil"
+                  value="pre"
+                  [(ngModel)]="prestartReport.oil"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="oil"
+                  value="post"
+                  [(ngModel)]="prestartReport.oil"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Temperature</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="temperature"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.temperature"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="temperature"
+                  value="pre"
+                  [(ngModel)]="prestartReport.temperature"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="temperature"
+                  value="post"
+                  [(ngModel)]="prestartReport.temperature"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Air Gauge</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="air_gauge"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.air_gauge"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="air_gauge"
+                  value="pre"
+                  [(ngModel)]="prestartReport.air_gauge"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="air_gauge"
+                  value="post"
+                  [(ngModel)]="prestartReport.air_gauge"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Fan Defroster</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fan_defroster"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.fan_defroster"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fan_defroster"
+                  value="pre"
+                  [(ngModel)]="prestartReport.fan_defroster"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="fan_defroster"
+                  value="post"
+                  [(ngModel)]="prestartReport.fan_defroster"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label class="form-label d-block">Pedal Conditions</label>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="pedal_conditions"
+                  value="attention_needed"
+                  [(ngModel)]="prestartReport.pedal_conditions"
+                />
+                <label class="form-check-label">Attention Needed</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="pedal_conditions"
+                  value="pre"
+                  [(ngModel)]="prestartReport.pedal_conditions"
+                />
+                <label class="form-check-label">Pre</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="pedal_conditions"
+                  value="post"
+                  [(ngModel)]="prestartReport.pedal_conditions"
+                />
+                <label class="form-check-label">Post</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4"></div>
+          <div class="col-lg-4"></div>
+        </div>
+
+        <!-- Final Checklist -->
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label>Condition of Vehicle Acceptable</label>
+              <select
+                class="form-control"
+                [(ngModel)]="prestartReport.condition_of_vehicle_acceptable"
+                name="condition_of_vehicle_acceptable"
+              >
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+                <option [ngValue]="null">N/A</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label>Vehicle Is Out Of Service</label>
+              <select
+                class="form-control"
+                [(ngModel)]="prestartReport.vehicle_is_out_of_service"
+                name="vehicle_is_out_of_service"
+              >
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+                <option [ngValue]="null">N/A</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="mb-3">
+              <label>Noted Defects Have Been Corrected</label>
+              <select
+                class="form-control"
+                [(ngModel)]="prestartReport.noted_defects_have_been_corrected"
+                name="noted_defects_have_been_corrected"
+              >
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+                <option [ngValue]="null">N/A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <label>Photo's Taken</label><br />
+            <div
+              *ngFor="let photo of prestartReport.photos"
+              class="mb-2 d-flex align-items-center"
+            >
+              <a
+                (click)="getDownloadUrl(photo.id)"
+                class="btn btn-outline-primary btn-sm"
+              >
+                <i class="bi bi-eye"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Driver's Signature</label><br />
+          <img
+            *ngIf="signatureUrl"
+            [src]="signatureUrl"
+            alt="Driver's Signature"
+            style="max-width: 300px"
+          />
+          <p *ngIf="!signatureUrl">Signature not available.</p>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="closePrestartModal()"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" (click)="savePrestart()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Maintenance Form Start-->
+<div
+  #reportMaintenanceModal
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="jobCardModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Maintenance Inspection Report</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeMaintenanceModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect For Oil Leaks</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_for_oil_leaks"
+                [(ngModel)]="maintenanceReport.inspect_for_oil_leaks"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.inspect_for_oil_leaks_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Wash The Machine</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="wash_the_machine"
+                [(ngModel)]="maintenanceReport.wash_the_machine"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.wash_the_machine_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Warm Up Machine</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="warm_up_machine"
+                [(ngModel)]="maintenanceReport.warm_up_machine"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.warm_up_machine_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Take Engine Oil Sample</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="take_engine_oil_sample"
+                [(ngModel)]="maintenanceReport.take_engine_oil_sample"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.take_engine_oil_sample_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Change Air Cleaner Element</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="change_air_cleaner_element"
+                [(ngModel)]="maintenanceReport.change_air_cleaner_element"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.change_air_cleaner_element_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Change Engine Oil And Filter</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="change_engine_oil_and_filter"
+                [(ngModel)]="maintenanceReport.change_engine_oil_and_filter"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.change_engine_oil_and_filter_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect Engine For Oil Leaks</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_engine_for_oil_leaks"
+                [(ngModel)]="maintenanceReport.inspect_engine_for_oil_leaks"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.inspect_engine_for_oil_leaks_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check All Drive Belts</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_all_drive_belts"
+                [(ngModel)]="maintenanceReport.check_all_drive_belts"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_all_drive_belts_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Change Fuel Filters</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="change_fuel_filters"
+                [(ngModel)]="maintenanceReport.change_fuel_filters"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.change_fuel_filters_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Air Compressor</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_air_compressor"
+                [(ngModel)]="maintenanceReport.check_air_compressor"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_air_compressor_comments"
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Air Duct Connections</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_air_duct_connections"
+                [(ngModel)]="maintenanceReport.check_air_duct_connections"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_air_duct_connections_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Coolant System</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_coolant_system"
+                [(ngModel)]="maintenanceReport.check_coolant_system"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_coolant_system_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect Radiator Core</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_radiator_core"
+                [(ngModel)]="maintenanceReport.inspect_radiator_core"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.inspect_radiator_core_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Exhaust System</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_exhaust_system"
+                [(ngModel)]="maintenanceReport.check_exhaust_system"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_exhaust_system_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Intake Exhaust Manifolds</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_intake_exhaust_manifolds"
+                [(ngModel)]="maintenanceReport.check_intake_exhaust_manifolds"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_intake_exhaust_manifolds_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check King Pin</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_king_pin"
+                [(ngModel)]="maintenanceReport.check_king_pin"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_king_pin_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Greasing 5th Wheel</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_greasing_5th_wheel"
+                [(ngModel)]="maintenanceReport.check_greasing_5th_wheel"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_greasing_5th_wheel_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Hydraulic Retarder</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_hydraulic_retarder"
+                [(ngModel)]="maintenanceReport.check_hydraulic_retarder"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_hydraulic_retarder_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Electromagnetic</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_electromagnetic"
+                [(ngModel)]="maintenanceReport.check_electromagnetic"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_electromagnetic_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Change Air Dryer Filter</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="change_air_dryer_filter"
+                [(ngModel)]="maintenanceReport.change_air_dryer_filter"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.change_air_dryer_filter_comments"
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Brake Fluid</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_brake_fluid"
+                [(ngModel)]="maintenanceReport.check_brake_fluid"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_brake_fluid_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Brake Pedal Stroke</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_brake_pedal_stroke"
+                [(ngModel)]="maintenanceReport.check_brake_pedal_stroke"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_brake_pedal_stroke_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Brake Pipe Hoses</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_brake_pipe_hoses"
+                [(ngModel)]="maintenanceReport.check_brake_pipe_hoses"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_brake_pipe_hoses_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Brake Shoe Lining</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_brake_shoe_lining"
+                [(ngModel)]="maintenanceReport.check_brake_shoe_lining"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_brake_shoe_lining_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Drain Air Tanks</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_drain_air_tanks"
+                [(ngModel)]="maintenanceReport.check_drain_air_tanks"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_drain_air_tanks_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Park Service Brakes</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_park_service_brakes"
+                [(ngModel)]="maintenanceReport.check_park_service_brakes"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_park_service_brakes_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Cab Mountings</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_cab_mountings"
+                [(ngModel)]="maintenanceReport.check_cab_mountings"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_cab_mountings_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Hydraulic Cab Tilt Pump</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_hydraulic_cab_tilt_pump"
+                [(ngModel)]="maintenanceReport.check_hydraulic_cab_tilt_pump"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_hydraulic_cab_tilt_pump_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Cabin Clean Tidy</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="cabin_clean_tidy"
+                [(ngModel)]="maintenanceReport.cabin_clean_tidy"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.cabin_clean_tidy_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Clutch System</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_clutch_system"
+                [(ngModel)]="maintenanceReport.check_clutch_system"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_clutch_system_comments"
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label"
+              >Check Rear Inter Differential Gear Oil</label
+            >
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_rear_inter_differential_gear_oil"
+                [(ngModel)]="
+                  maintenanceReport.check_rear_inter_differential_gear_oil
+                "
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_rear_inter_differential_gear_oil_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Tyre Pressure</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_tyre_pressure"
+                [(ngModel)]="maintenanceReport.check_tyre_pressure"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_tyre_pressure_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Wheel Bearings</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_wheel_bearings"
+                [(ngModel)]="maintenanceReport.check_wheel_bearings"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_wheel_bearings_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Wheel Nuts Bolts</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_wheel_nuts_bolts"
+                [(ngModel)]="maintenanceReport.check_wheel_nuts_bolts"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_wheel_nuts_bolts_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Tyre Condition</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_tyre_condition"
+                [(ngModel)]="maintenanceReport.check_tyre_condition"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_tyre_condition_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Gear Control Mechanism</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_gear_control_mechanism"
+                [(ngModel)]="maintenanceReport.check_gear_control_mechanism"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_gear_control_mechanism_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label"
+              >Check Transmission Transfer Case Oil</label
+            >
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_transmission_transfer_case_oil"
+                [(ngModel)]="
+                  maintenanceReport.check_transmission_transfer_case_oil
+                "
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_transmission_transfer_case_oil_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Transmission Oil Leaks</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_transmission_oil_leaks"
+                [(ngModel)]="maintenanceReport.check_transmission_oil_leaks"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_transmission_oil_leaks_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Lights Horn Windshield</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_lights_horn_windshield"
+                [(ngModel)]="maintenanceReport.check_lights_horn_windshield"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_lights_horn_windshield_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Battery Terminals</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_battery_terminals"
+                [(ngModel)]="maintenanceReport.check_battery_terminals"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_battery_terminals_comments"
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Alternator Starter</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_alternator_starter"
+                [(ngModel)]="maintenanceReport.check_alternator_starter"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_alternator_starter_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Air Leaks Suspension</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_air_leaks_suspension"
+                [(ngModel)]="maintenanceReport.check_air_leaks_suspension"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_air_leaks_suspension_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Levelling Valves</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_levelling_valves"
+                [(ngModel)]="maintenanceReport.check_levelling_valves"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_levelling_valves_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Leaf Spring U Bolts</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_leaf_spring_u_bolts"
+                [(ngModel)]="maintenanceReport.check_leaf_spring_u_bolts"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_leaf_spring_u_bolts_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Shock Absorber Mounting</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_shock_absorber_mounting"
+                [(ngModel)]="maintenanceReport.check_shock_absorber_mounting"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_shock_absorber_mounting_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Fuel Tank Pipes</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_fuel_tank_pipes"
+                [(ngModel)]="maintenanceReport.check_fuel_tank_pipes"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_fuel_tank_pipes_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Drain Water Trap Clean</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="drain_water_trap_clean"
+                [(ngModel)]="maintenanceReport.drain_water_trap_clean"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.drain_water_trap_clean_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Knuckles Front Axle</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_knuckles_front_axle"
+                [(ngModel)]="maintenanceReport.check_knuckles_front_axle"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_knuckles_front_axle_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check King Pins</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_king_pins"
+                [(ngModel)]="maintenanceReport.check_king_pins"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_king_pins_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Power Steering Fluid</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_power_steering_fluid"
+                [(ngModel)]="maintenanceReport.check_power_steering_fluid"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_power_steering_fluid_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect Steering Wheel</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_steering_wheel"
+                [(ngModel)]="maintenanceReport.inspect_steering_wheel"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.inspect_steering_wheel_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect Ball Stud</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_ball_stud"
+                [(ngModel)]="maintenanceReport.inspect_ball_stud"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.inspect_ball_stud_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Grease All Grease Nipples</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="grease_all_grease_nipples"
+                [(ngModel)]="maintenanceReport.grease_all_grease_nipples"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.grease_all_grease_nipples_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Inspect Front Axle</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inspect_front_axle"
+                [(ngModel)]="maintenanceReport.inspect_front_axle"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.inspect_front_axle_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Front Suspension</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_front_suspension"
+                [(ngModel)]="maintenanceReport.check_front_suspension"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.check_front_suspension_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label"
+              >Check Shock Absorber Mounting Leakage</label
+            >
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_shock_absorber_mounting_leakage"
+                [(ngModel)]="
+                  maintenanceReport.check_shock_absorber_mounting_leakage
+                "
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_shock_absorber_mounting_leakage_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Propeller Shaft Joints</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_propeller_shaft_joints"
+                [(ngModel)]="maintenanceReport.check_propeller_shaft_joints"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_propeller_shaft_joints_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Propeller Shaft Bearing</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_propeller_shaft_bearing"
+                [(ngModel)]="maintenanceReport.check_propeller_shaft_bearing"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_propeller_shaft_bearing_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Check Suspension Mountings</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="check_suspension_mountings"
+                [(ngModel)]="maintenanceReport.check_suspension_mountings"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="
+                maintenanceReport.check_suspension_mountings_comments
+              "
+              placeholder="Comments"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Backlogs Completed</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="backlogs_completed"
+                [(ngModel)]="maintenanceReport.backlogs_completed"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.backlogs_completed_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Walk Around Inspection</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="walk_around_inspection"
+                [(ngModel)]="maintenanceReport.walk_around_inspection"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.walk_around_inspection_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Work Area Cleaned</label>
+            <div
+              *ngFor="let option of ['I.C', 'I.R', 'I.R.W']"
+              class="form-check"
+            >
+              <input
+                class="form-check-input"
+                type="radio"
+                name="work_area_cleaned"
+                [(ngModel)]="maintenanceReport.work_area_cleaned"
+                [value]="option"
+              />
+              {{ option }}
+            </div>
+            <input
+              type="text"
+              class="form-control mt-2"
+              [(ngModel)]="maintenanceReport.work_area_cleaned_comments"
+              placeholder="Comments"
+            />
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Additional Comments</label>
+            <textarea
+              class="form-control"
+              rows="3"
+              [(ngModel)]="maintenanceReport.additional_comments"
+              placeholder="Enter any additional comments here..."
+            ></textarea>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Technician Name</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="maintenanceReport.maintenance_technician_name_1"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Technician Signature</label>
+            <img
+              *ngIf="signatureMaintenaceUrl"
+              [src]="signatureMaintenaceUrl"
+              alt="Driver's Signature"
+              style="max-width: 300px"
+            />
+            <p *ngIf="!signatureMaintenaceUrl">Signature not available.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeMaintenanceModal()"
+        >
+          Cancel
+        </button>
+        <button class="btn btn-primary w-100" (click)="saveMaintenance()">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  #reportAssetVerificationModal
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Asset Verification Report</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeVerificationModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="verificationReport.job_title"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="verificationReport.date"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Site</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="verificationReport.site"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Job Title</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="verificationReport.job_title"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Prepared By</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="verificationReport.prepared_by"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Reviewed By</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="verificationReport.reviewed_by"
+          />
+        </div>
+
+        <div class="form-group mt-3">
+          <label><strong>Asset Details</strong></label>
+          <div
+            *ngFor="let detail of verificationReport.details; let i = index"
+            class="border rounded mb-3"
+          >
+            <div
+              class="d-flex justify-content-between align-items-center bg-light p-2"
+            >
+              <strong>Asset Detail #{{ i + 1 }}</strong>
+
+              <div>
+                <button
+                  class="btn btn-sm btn-outline-secondary me-1"
+                  type="button"
+                  (click)="detail.expanded = !detail.expanded"
+                >
+                  {{ detail.expanded ? "Collapse" : "Expand" }}
+                </button>
+
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  type="button"
+                  (click)="removeDetail(i)"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="detail.expanded" class="p-3">
+              <div class="form-group">
+                <label>Asset</label>
+                <select
+                  class="form-control"
+                  [(ngModel)]="detail.asset_id"
+                  (change)="onAssetVerificationChange(detail)"
+                >
+                  <option [ngValue]="null" disabled selected>
+                    Select an asset
+                  </option>
+                  <option *ngFor="let asset of assets" [value]="asset.id">
+                    {{ asset.name }} ({{ asset.obu_id }})
+                  </option>
+                </select>
+              </div>
+
+              <div class="form-group mt-2">
+                <label>Description</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="detail.description_asset"
+                  readonly
+                />
+              </div>
+
+              <div class="form-group mt-2">
+                <label>Used or Spare</label>
+                <select class="form-control" [(ngModel)]="detail.used_or_spare">
+                  <option value="Used">Used</option>
+                  <option value="Spare">Spare</option>
+                </select>
+              </div>
+
+              <div class="form-group mt-2">
+                <label>Working Condition</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="detail.working_condition"
+                />
+              </div>
+
+              <div class="form-group mt-2">
+                <label>Asset Health Rating</label>
+                <select
+                  class="form-control"
+                  [(ngModel)]="detail.asset_health_rating"
+                >
+                  <option
+                    *ngFor="let rating of [1, 2, 3, 4, 5]"
+                    [value]="rating"
+                  >
+                    {{ rating }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="form-group mt-2">
+                <label>Comment</label>
+                <textarea
+                  rows="2"
+                  class="form-control"
+                  [(ngModel)]="detail.comment"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-primary btn-sm"
+            (click)="addVerificationDetail()"
+          >
+            + Add Asset Detail
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeVerificationModal()"
+        >
+          Cancel
+        </button>
+        <button class="btn btn-primary" (click)="saveVerification()">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div #reportWorkOrderModal class="modal fade" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Work Order Report</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeWorkOrderModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Work Order Number</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="workOrderReport.work_order_number"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="workOrderReport.date_time"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Asset</label>
+          <select
+            class="form-control"
+            [(ngModel)]="workOrderReport.asset_id"
+            (ngModelChange)="onAssetChange($event)"
+          >
+            <option *ngFor="let asset of assets" [value]="asset.id">
+              {{ asset.obu_id }} - {{ asset.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group mt-4">
+          <label><strong>Work Order Items</strong></label>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>Item Number</th>
+                <th>Quantity</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of workOrderReport.details; let i = index">
+                <td>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="item.item_number"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="item.quantity"
+                  />
+                </td>
+                <td>
+                  <select class="form-control" [(ngModel)]="item.priority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger btn-sm"
+                    (click)="removeDetail(i)"
+                    title="Remove"
+                  >
+                    &times;
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn btn-outline-primary btn-sm" (click)="addDetail()">
+            + Add Item
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeWorkOrderModal()"
+        >
+          Cancel
+        </button>
+        <button class="btn btn-primary" (click)="saveWorkOrder()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div #reportSchedulerModal class="modal fade" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Scheduler Report</h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeSchedulerModal()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="schedulerReport.date"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Driver</label>
+          <select
+            class="form-control"
+            [(ngModel)]="schedulerReport.driver_id"
+            (ngModelChange)="updateDriverObject($event)"
+          >
+            <option *ngFor="let d of users" [value]="d.id">
+              {{ d.first_name }} {{ d.last_name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Asset</label>
+          <select
+            class="form-control"
+            [(ngModel)]="schedulerReport.asset_number"
+            (ngModelChange)="updateAssetObject($event)"
+          >
+            <option *ngFor="let a of assets" [value]="a.id">
+              {{ a.obu_id }} - {{ a.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Current PMODO</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="schedulerReport.currentpmodo"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Next PMODO</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="schedulerReport.nextpmodo"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Jobe Done</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="schedulerReport.job_done"
+          />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeSchedulerModal()"
+        >
+          Cancel
+        </button>
+        <button class="btn btn-primary" (click)="saveScheduler()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="imageModal"
+  tabindex="-1"
+  aria-labelledby="imageModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="imageModalLabel">Photo Preview</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body text-center">
+        <img [src]="selectedImage" alt="Preview" class="img-fluid" />
+      </div>
+    </div>
+  </div>
+</div>

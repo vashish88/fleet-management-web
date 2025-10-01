@@ -1,0 +1,104 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+    <h2>Contract Management</h2>
+    <div class="row">
+        <div class="col-lg-6">
+            <h5><b>Add New Contract</b></h5>
+            <form [formGroup]="siteForm">
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label" >Name</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="name">
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <label for="staticEmail2" class="form-label" >Site</label>
+                    </div>
+                    :
+                    <div class="col-lg-8">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="location">
+                    </div>
+                </div>
+            </form>
+            <button class="btn btn-primary btn-register" *ngIf="register" (click)="registerSite()" style="margin-left: 15px;">Register</button>
+            <button class="btn btn-primary btn-register" *ngIf="!register" (click)="updateSite()">Update</button>
+        </div>
+        <div class="col-lg-6">
+            <h5><b>CONTRACT LIST</b></h5>
+            <div class="input-group search-container">
+                <input type="text" class="form-control bg-white border-1 small search-bar" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
+                <div class="input-group-append">
+                    <button class="btn-search" type="button">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+                <br>
+            </div>
+            <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col" (click)="toggleSort('name')" style="cursor: pointer;">
+                      Name
+                      <i *ngIf="sortBy === 'name'" class="bi" [ngClass]="sortOrder === 'asc' ? 'bi-caret-up-fill' : 'bi-caret-down-fill'"></i>
+                    </th>
+                    <th scope="col">Site</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="sites.length > 0">
+                  <tr *ngFor="let item of sites">
+                    <td scope="row">{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.location }}</td>
+                    <td>
+                      <a href="#" (click)="edit(item, $event)"><i class="bi bi-pencil"></i></a>
+                      &nbsp;
+                      <a href="#" (click)="delete(item, $event)"><i class="bi bi-trash3"></i></a>
+                  </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row">
+                <div class="col-lg-6">
+                    <div class="select-row">
+                        <span>Number of rows</span>
+                        <select class="form-control form-input" [(ngModel)]="pageSize" (change)="getAllSites(1, pageSize)">
+                            <option [value]="10">10</option>
+                            <option [value]="25">25</option>
+                            <option [value]="50">50</option>
+                            <option [value]="100">100</option>
+                          </select>
+                      </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="pagination">
+                        <button class="btn btn-sm" (click)="getAllSites(1)" [disabled]="currentPage === 1">
+                          « First
+                        </button>
+                        <button class="btn btn-sm" (click)="getAllSites(currentPage - 1)" [disabled]="currentPage === 1">
+                          ‹ Prev
+                        </button>
+                      
+                        <span>Page {{ currentPage }} of {{ totalPages }}</span>
+                      
+                        <button class="btn btn-sm" (click)="getAllSites(currentPage + 1)" [disabled]="currentPage === totalPages">
+                          Next ›
+                        </button>
+                        <button class="btn btn-sm" (click)="getAllSites(totalPages)" [disabled]="currentPage === totalPages">
+                          Last »
+                        </button>
+                      </div>
+                </div>
+              </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="isLoading" class="spinner-overlay">
+    <div class="spinner"></div>
+</div>

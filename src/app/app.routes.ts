@@ -5,13 +5,49 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { LoginComponent } from './login/login.component';
 import { UserManagementComponent } from './user-management/user-management.component';
 import { VehicleRegistrationComponent } from './vehicle-registration/vehicle-registration.component';
+import { AssetRegistrationComponent } from './asset-registration/asset-registration.component';
+import { AssetTrackingComponent } from './asset-tracking/asset-tracking.component';
+import { VehicleTrackingComponent } from './vehicle-tracking/vehicle-tracking.component';
+import { VehicleReportingComponent } from './vehicle-reporting/vehicle-reporting.component';
+import { AssetTrackingLogComponent } from './asset-tracking-log/asset-tracking-log.component';
+import { VehicleTrackingLogComponent } from './vehicle-tracking-log/vehicle-tracking-log.component';
+import { DriverAccesComponent } from './driver-acces/driver-acces.component';
+import { DriverAttendanceManagementComponent } from './driver-attendance-management/driver-attendance-management.component';
+import { ReportManagementComponent } from './report-management/report-management.component';
+import { SitesComponent } from './sites/sites.component';
+import { RolesComponent } from './roles/roles.component';
+import { ProfileComponent } from './profile/profile.component';
+import { FormsManagementComponent } from './forms-management/forms-management.component';
+import { AssetHistoryComponent } from './asset-history/asset-history.component';
+import { VehicleHistoryComponent } from './vehicle-history/vehicle-history.component';
+import { DailyReportComponent } from './daily-report/daily-report.component';
+import { OverviewComponent } from './overview/overview.component';
 
 export const routes: Routes = [
   { path: 'asset-reporting', component: AssetReportingComponent },
+  { path: 'driver-access', component: DriverAccesComponent },
   { path: 'tracking', component: TrackingComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'user-management', component: UserManagementComponent },
   { path: 'vehicle-registration', component: VehicleRegistrationComponent },
-  { path: 'asset-registration', component: AssetReportingComponent },
+  { path: 'asset-registration', component: AssetRegistrationComponent },
+  { path: 'asset-tracking', component: AssetTrackingComponent },
+  { path: 'asset-tracking-log', component: AssetTrackingLogComponent },
+  { path: 'vehicle-tracking', component: VehicleTrackingComponent },
+  { path: 'vehicle-tracking-log', component: VehicleTrackingLogComponent },
+  { path: 'vehicle-reporting', component: VehicleReportingComponent },
+  { path: 'asset-reporting', component: AssetReportingComponent },
+  { path: 'asset-tracking-log', component: AssetTrackingLogComponent },
+  { path: 'driver-attendance', component: DriverAttendanceManagementComponent },
+  { path: 'report-management', component: ReportManagementComponent },
+  { path: 'forms-management', component: FormsManagementComponent },
   { path: '', component: LoginComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'sites', component: SitesComponent },
+  { path: 'roles', component: RolesComponent },
+  { path: 'profile', component: ProfileComponent },
+  { path: 'asset-history', component: AssetHistoryComponent },
+  { path: 'vehicle-history', component: VehicleHistoryComponent },
+  { path: 'daily-report', component: DailyReportComponent },
+  { path: 'overview', component: OverviewComponent },
 ];

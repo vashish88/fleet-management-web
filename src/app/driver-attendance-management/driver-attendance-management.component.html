@@ -1,0 +1,151 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+  <h5><b>Driver Attendance Management</b></h5>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="row">
+        <div class="col-lg-6 mt-5">
+          <div style="display: flex">
+            <div class="input-group search-container" style="float: none">
+              <input
+                type="text"
+                class="form-control bg-white border-1 small search-bar"
+                placeholder="Search..."
+                aria-label="Search"
+                aria-describedby="basic-addon2"
+                [(ngModel)]="searchTerm"
+                (keyup.enter)="getAllAttendances(1, pageSize)"
+              />
+              <div class="input-group-append">
+                <button
+                  class="btn-search"
+                  type="button"
+                  (click)="getAllAttendances(1, pageSize)"
+                >
+                  <i class="fas fa-search fa-sm"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-3">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-5 align-items-center">
+                <label for="fromDate" class="me-2">From: </label>
+                <input
+                  type="date"
+                  [(ngModel)]="fromDate"
+                  (change)="onDateFilterChange()"
+                  id="fromDate"
+                  class="form-control"
+                  placeholder="Select From Date"
+                />
+              </div>
+              <div class="col-md-5 align-items-center">
+                <label for="toDate" class="me-2">To: </label>
+                <input
+                  type="date"
+                  [(ngModel)]="toDate"
+                  (change)="onDateFilterChange()"
+                  id="toDate"
+                  class="form-control"
+                  placeholder="Select To Date"
+                />
+              </div>
+              <div class="col-md-2 align-items-center" style="margin-top: 2rem">
+                <button class="btn btn-green" (click)="exportData()">
+                  Export Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">HR Number</th>
+            <th scope="col">Date</th>
+            <th scope="col">Time In</th>
+            <th scope="col">Time Out</th>
+            <th scope="col">Working Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of driverAttendances">
+            <td scope="row">{{ item.name }}</td>
+            <td>{{ item.hr_number }}</td>
+            <td>{{ item.created_at | date : "dd-MM-yyyy" }}</td>
+            <td>
+              <span class="error-text">{{
+                item.time_in | date : "dd-MM-yyyy"
+              }}</span>
+            </td>
+            <td>
+              <span class="success-text">{{
+                item.time_out | date : "dd-MM-yyyy"
+              }}</span>
+            </td>
+            <td>{{ convertDecimalToTime(item.working_hours) }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="select-row">
+            <span>Number of rows</span>
+            <select
+              class="form-control form-input"
+              [(ngModel)]="pageSize"
+              (change)="getAllAttendances(1, pageSize)"
+            >
+              <option [value]="10">10</option>
+              <option [value]="25">25</option>
+              <option [value]="50">50</option>
+              <option [value]="100">100</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="pagination">
+            <button
+              class="btn btn-sm"
+              (click)="getAllAttendances(1)"
+              [disabled]="currentPage === 1"
+            >
+              « First
+            </button>
+            <button
+              class="btn btn-sm"
+              (click)="getAllAttendances(currentPage - 1)"
+              [disabled]="currentPage === 1"
+            >
+              ‹ Prev
+            </button>
+
+            <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+            <button
+              class="btn btn-sm"
+              (click)="getAllAttendances(currentPage + 1)"
+              [disabled]="currentPage === totalPages"
+            >
+              Next ›
+            </button>
+            <button
+              class="btn btn-sm"
+              (click)="getAllAttendances(totalPages)"
+              [disabled]="currentPage === totalPages"
+            >
+              Last »
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

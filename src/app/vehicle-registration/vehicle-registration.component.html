@@ -1,118 +1,434 @@
 <app-nav-bar-main></app-nav-bar-main>
 <app-nav-bar></app-nav-bar>
 <div class="container-fluid">
-    <h2>Register New Vehicle</h2>
-    <div class="row">
-        <div class="col-lg-6">
-            <form [formGroup]="vehicleForm">
-                <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="" class="form-label" >Vehicle Number</label>
-                    </div>
-                    :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="" formControlName="vehicleNumber">
-                    </div>
-                </div>
-                <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="" class="form-label" >Vehicle Brand</label>
-                    </div>
-                    :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="" formControlName="vehicleBrand">
-                    </div>
-                </div>
-                <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="" class="form-label" >Vehicle Type</label>
-                    </div>
-                    :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="" formControlName="vehicleType">
-                    </div>
-                </div>
-                <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="" class="form-label" >Vehicle Toll Rating</label>
-                    </div>
-                    :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="" formControlName="vehicleTollRating">
-                    </div>
-                </div>
-            </form>
-            <button class="btn btn-primary btn-register">Register</button>
+  <h2>Vehicle Registration</h2>
+  <div class="row">
+    <div class="col-lg-4">
+      <h5><b>Add New Vehicle</b></h5>
+      <form [formGroup]="vehicleForm">
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Vehicle Number</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="text"
+              class="form-control form-input"
+              id=""
+              formControlName="number"
+            />
+          </div>
         </div>
-        <div class="col-lg-6">
-            <h5><b>REGISTER LOG</b></h5>
-            <div class="input-group search-container">
-                <input type="text" class="form-control bg-white border-1 small search-bar" placeholder="OBU ID/vehicle ID" aria-label="Search" aria-describedby="basic-addon2">
-                <div class="input-group-append">
-                    <button class="btn-search" type="button">
-                        <i class="fas fa-search fa-sm"></i>
-                    </button>
-                </div>
-                <br>
-            </div>
-            <table class="table table-striped">
-                <thead>
-                  <tr>
-                    <th scope="col">Date Time</th>
-                    <th scope="col">Vehicle ID</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Istimara Expiry</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td scope="row">12 Nov 2021 13:02</td>
-                    <td>B 1347 DJA</td>
-                    <td><span class="success-text">Successful</span></td>
-                    <td>11 Nov 2024</td>
-                  </tr>
-                  <tr>
-                    <td scope="row">12 Nov 2021 13:02</td>
-                    <td>B 1347 DJA</td>
-                    <td><span class="success-text">Successful</span></td>
-                    <td>11 Nov 2024</td>
-                  </tr>
-                  <tr>
-                    <td scope="row">12 Nov 2021 13:02</td>
-                    <td>B 1347 DJA</td>
-                    <td><span class="error-text">Failed</span></td>
-                    <td>11 Nov 2024</td>
-                  </tr>
-                  <tr>
-                    <td scope="row">12 Nov 2021 13:02</td>
-                    <td>B 1347 DJA</td>
-                    <td><span class="success-text">Successful</span></td>
-                    <td>11 Nov 2024</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="row">
-                <div class="col-lg-6">
-                    <div class="select-row">
-                        <span>Number of rows</span>
-                        <select name="" class="form-control form-input" id="">
-                            <option value="10" selected>10</option>
-                            <option value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
-                      </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="pagination">
-                        <span><i class="bi bi-chevron-bar-left"></i></span>
-                        <span><i class="bi bi-chevron-left"></i></span>
-                        <span>1</span>
-                        <span><i class="bi bi-chevron-right"></i></span>
-                        <span><i class="bi bi-chevron-bar-right"></i></span>
-                      </div>
-                </div>
-              </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Vehicle Plate Number</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="text"
+              class="form-control form-input"
+              id=""
+              formControlName="plate_number"
+            />
+          </div>
         </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Vehicle Brand</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="text"
+              class="form-control form-input"
+              id=""
+              formControlName="make"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Vehicle Type</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="text"
+              class="form-control form-input"
+              id=""
+              formControlName="type"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Status</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <select
+              class="form-control form-input"
+              formControlName="status"
+              id="dropdown"
+            >
+              <option value="success">Active</option>
+              <option value="fail">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Vehicle Power Source</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="text"
+              class="form-control form-input"
+              id=""
+              formControlName="power_source"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Contract</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <select
+              class="form-control form-input"
+              formControlName="contract_id"
+              name=""
+              id=""
+            >
+              <option *ngFor="let item of contracts" [value]="item.id">
+                {{ item.name }} - {{ item.location }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Upload Istimara</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="file"
+              (change)="onFileChange1($event)"
+              accept="pdf/*"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Istimara Expiry Date</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="date"
+              class="form-control form-input"
+              id=""
+              formControlName="istimara_expiry_date"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Upload Insurance</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="file"
+              (change)="onFileChange2($event)"
+              accept="pdf/*"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Insurance Expiry Date</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="date"
+              class="form-control form-input"
+              id=""
+              formControlName="insurance_expiry_date"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Upload Operating Cards</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="file"
+              (change)="onFileChange3($event)"
+              accept="pdf/*"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Operating Card Expiry Date</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="date"
+              class="form-control form-input"
+              id=""
+              formControlName="operating_card_expiry_date"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">Upload MPVI</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="file"
+              (change)="onFileChange4($event)"
+              accept="pdf/*"
+            />
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <label for="" class="form-label">MPVI Expiry Date</label>
+          </div>
+          :
+          <div class="col-lg-6">
+            <input
+              type="date"
+              class="form-control form-input"
+              id=""
+              formControlName="mpvi_expiry_date"
+            />
+          </div>
+        </div>
+      </form>
+      <button
+        class="btn btn-primary btn-register"
+        *ngIf="register"
+        (click)="registerVehicle()"
+      >
+        Register
+      </button>
+      <button
+        class="btn btn-primary btn-register"
+        *ngIf="!register"
+        (click)="updateVehicle()"
+      >
+        Update
+      </button>
     </div>
-</div>  
+    <div class="col-lg-8">
+      <h5><b>VEHICLES LIST</b></h5>
+      <div class="input-group search-container">
+        <input
+          type="text"
+          class="form-control bg-white border-1 small search-bar"
+          placeholder="Vehicle Plate Number"
+          [(ngModel)]="searchTerm"
+          name="searchTerm"
+          (keyup.enter)="onSearchClick()"
+        />
+        <button class="btn btn-primary" (click)="onSearchClick()">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">Vehicle Number</th>
+            <th scope="col">Vehicle Plate Number</th>
+            <th scope="col">Status</th>
+            <th scope="col">Istimara Expiry</th>
+            <th scope="col">View</th>
+            <th scope="col">Insurance Expiry</th>
+            <th scope="col">View</th>
+            <th scope="col">Operating Card Expiry</th>
+            <th scope="col">View</th>
+            <th scope="col">MPVI Expiry</th>
+            <th scope="col">View</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="!isLoading && vehicles.length > 0">
+          <tr *ngFor="let item of vehicles">
+            <td scope="row">{{ item.number }}</td>
+            <td>{{ item.plate_number }}</td>
+            <td>
+              <span *ngIf="item.status == 'fail'" class="error-text"
+                >Inactive</span
+              >
+              <span *ngIf="item.status == 'success'" class="success-text"
+                >Active</span
+              >
+            </td>
+            <td>{{ item.istimara_expiry_date }}</td>
+            <td style="text-align: center">
+              <a
+                href="#"
+                (click)="
+                  item.pdf_upload_istimara
+                    ? viewPdfistimara(item, $event)
+                    : $event.preventDefault()
+                "
+                [ngStyle]="{
+                  'pointer-events': item.pdf_upload_istimara ? 'auto' : 'none'
+                }"
+              >
+                <i
+                  class="bi bi-eye-fill"
+                  [ngStyle]="{
+                    color: item.pdf_upload_istimara ? 'green' : 'red'
+                  }"
+                ></i>
+              </a>
+            </td>
+            <td>{{ item.insurance_expiry_date }}</td>
+            <td style="text-align: center">
+              <a
+                href="#"
+                (click)="
+                  item.pdf_upload_insurance
+                    ? viewPdfinsurance(item, $event)
+                    : $event.preventDefault()
+                "
+                [ngStyle]="{
+                  'pointer-events': item.pdf_upload_insurance ? 'auto' : 'none'
+                }"
+              >
+                <i
+                  class="bi bi-eye-fill"
+                  [ngStyle]="{
+                    color: item.pdf_upload_insurance ? 'green' : 'red'
+                  }"
+                ></i>
+              </a>
+            </td>
+            <td>{{ item.operating_card_expiry_date }}</td>
+            <td style="text-align: center">
+              <a
+                href="#"
+                (click)="
+                  item.pdf_upload_operating_cards
+                    ? viewPdfcard(item, $event)
+                    : $event.preventDefault()
+                "
+                [ngStyle]="{
+                  'pointer-events': item.pdf_upload_operating_cards
+                    ? 'auto'
+                    : 'none'
+                }"
+              >
+                <i
+                  class="bi bi-eye-fill"
+                  [ngStyle]="{
+                    color: item.pdf_upload_operating_cards ? 'green' : 'red'
+                  }"
+                ></i>
+              </a>
+            </td>
+            <td>{{ item.mpvi_expiry_date }}</td>
+            <td style="text-align: center">
+              <a
+                href="#"
+                (click)="
+                  item.pdf_upload_mpvi
+                    ? viewPdfmpvi(item, $event)
+                    : $event.preventDefault()
+                "
+                [ngStyle]="{
+                  'pointer-events': item.pdf_upload_mpvi ? 'auto' : 'none'
+                }"
+              >
+                <i
+                  class="bi bi-eye-fill"
+                  [ngStyle]="{ color: item.pdf_upload_mpvi ? 'green' : 'red' }"
+                ></i>
+              </a>
+            </td>
+            <td>
+              <a href="#" (click)="edit(item, $event)"
+                ><i class="bi bi-pencil"></i
+              ></a>
+              &nbsp;
+              <a href="#" (click)="delete(item, $event)"
+                ><i class="bi bi-trash3"></i
+              ></a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="select-row">
+            <span>Number of rows</span>
+            <select
+              class="form-control form-input"
+              [(ngModel)]="pageSize"
+              (change)="getVehicles(1, pageSize)"
+            >
+              <option [value]="10">10</option>
+              <option [value]="25">25</option>
+              <option [value]="50">50</option>
+              <option [value]="100">100</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="pagination">
+            <button
+              class="btn btn-sm"
+              (click)="getVehicles(1)"
+              [disabled]="currentPage === 1"
+            >
+              « First
+            </button>
+            <button
+              class="btn btn-sm"
+              (click)="getVehicles(currentPage - 1)"
+              [disabled]="currentPage === 1"
+            >
+              ‹ Prev
+            </button>
+
+            <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+            <button
+              class="btn btn-sm"
+              (click)="getVehicles(currentPage + 1)"
+              [disabled]="currentPage === totalPages"
+            >
+              Next ›
+            </button>
+            <button
+              class="btn btn-sm"
+              (click)="getVehicles(totalPages)"
+              [disabled]="currentPage === totalPages"
+            >
+              Last »
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isLoading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>

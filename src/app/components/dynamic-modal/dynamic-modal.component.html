@@ -1,0 +1,32 @@
+<div
+  class="modal fade"
+  id="dynamicInfoModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="dynamicModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="dynamicModalLabel">{{ title }}</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <ng-container *ngIf="content">
+          <p><strong>Date:</strong> {{ content.date | date : "dd/MM/yyyy" }}</p>
+          <p><strong>Message:</strong> {{ content.message }}</p>
+          <!-- Add more fields here if needed -->
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

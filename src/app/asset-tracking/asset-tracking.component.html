@@ -1,0 +1,52 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+    <div class="search-box">
+      <input type="text" placeholder="Asset Number / Name" />
+      <button class="search-btn">Search</button>
+    </div>
+    
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="asset-info">
+          <h2>Asset Tracking</h2>
+          <label>Asset Number:</label>
+          <input type="text" class="form-control form-input" value="5023TR" readonly />
+          
+          <label>Asset Name:</label>
+          <input type="text" class="form-control form-input" value="Bucket A1" readonly />
+          
+          <label>Asset Type:</label>
+          <input type="text" class="form-control form-input" value="20 Feet" readonly />
+          
+          <label>Asset Status:</label>
+          <input type="text" class="form-control form-input" value="In-use" readonly />
+          
+          <label>Last Update:</label>
+          <input type="text" class="form-control form-input" value="17 Mar 2025 12:05:23" readonly />
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="tracking">
+          <div class="tracking-points">
+            <h3>Asset Tracking Point</h3>
+            <ul class="timeline">
+                <li class="point"><span class="dot"></span> POINT A - Mo in Neom (16 Feb 2025)</li>
+                <li class="point"><span class="dot"></span> POINT B - Mo in Neom (17 Feb 2025)</li>
+                <li class="point"><span class="dot"></span> POINT C - Mo by Neom (18 Feb 2025)</li>
+                <li class="point"><span class="dot"></span> POINT D - Mo by Neom (19 Feb 2025)</li>
+                <li class="point"><span class="dot"></span> POINT E - Mo by Neom (21 Feb 2025)</li>
+                <li class="point"><span class="dot"></span> POINT F - Mo by Neom (23 Feb 2025)</li>
+                <li class="point last"><span class="dot active"></span> POINT G - Mo by Neom (23 Feb 2025)</li>
+              </ul>
+          </div>
+          <div class="map">
+            <h3>Last Location</h3>
+            <p>Point G - 9HM8+9FR Duba to, Almunshiyah Al Qadimah, Tabuk 47914</p>
+            <img src="/assets/map-placeholder.png" alt="Map Location" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

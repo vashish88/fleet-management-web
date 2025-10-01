@@ -1,42 +1,41 @@
 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow nav-bar-second">
     <ul class="navbar-nav">
         <li class="nav-item dropdown no-arrow mx-1">
-            <a class="nav-link" href="#" id="alertsDropdown" role="button"
-                aria-expanded="false">
+            <a class="nav-link button" routerLink="/dashboard" id="alertsDropdown" role="button">
                 Dashboard
             </a>
         </li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle button" routerLink="/tracking" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               Tracking
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="#">Action</a>
-              <a class="dropdown-item" href="#">Another action</a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item" href="#">Something else here</a>
+              <a class="dropdown-item button" routerLink="/tracking">Asset Tracking</a>
+              <a class="dropdown-item button" routerLink="/vehicle-tracking">Vehicle Tracking</a>
+              <a class="dropdown-item button" routerLink="/vehicle-tracking-log">Asset Tracking List</a>
             </div>
           </li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Reporting
+            <a class="nav-link dropdown-toggle" routerLink="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Management
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="#">Action</a>
-              <a class="dropdown-item" href="#">Another action</a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item" href="#">Something else here</a>
+              <a class="dropdown-item button" routerLink="/asset-reporting">Asset Management</a>
+              <a class="dropdown-item button" routerLink="/vehicle-reporting">Vehicle Management</a>
+              <a class="dropdown-item button" routerLink="/driver-attendance">Driver Attendance</a>
+              <a class="dropdown-item button" routerLink="/report-management">Report Management</a>
             </div>
           </li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" routerLink="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               Configuration
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="#">Action</a>
-              <a class="dropdown-item" href="#">Another action</a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item" href="#">Something else here</a>
+              <a class="dropdown-item button" routerLink="/asset-registration">Device Asset Register</a>
+              <a class="dropdown-item button" routerLink="/vehicle-registration">OBU Vehicle Register</a>
+              <a class="dropdown-item button" routerLink="/user-management">User Management</a>
+              <a class="dropdown-item button" routerLink="/roles">Roles Management</a>
+              <a class="dropdown-item button" routerLink="/sites">Sites Management</a>
             </div>
           </li>
     </ul>

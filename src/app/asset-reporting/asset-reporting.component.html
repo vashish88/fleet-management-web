@@ -1,1 +1,92 @@
-<p>asset-reporting works!</p>
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+    <h2>Asset Reporting</h2>
+    <br>
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="details-container bg-grey">
+                <span class="font-23 f-grey">Asset Tracking</span>
+                <br>
+                <span class="font-9 f-grey">Last Update 21 DEC 2024</span>
+                <div class="dropdown-divider"></div>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <span class="text-bold">11,000</span>
+                        <br>
+                        <span class="f-grey">Total Devices</span>
+                    </div>
+                    <div class="col-lg-4">
+                        <span class="text-bold">30</span>
+                        <br>
+                        <span class="f-grey">Total Beacon</span>
+                    </div>  
+                    <div class="col-lg-4">
+                        <span class="text-bold">15</span>
+                        <br>
+                        <span class="f-grey">Total Site</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="details-container bg-white text-center">
+                <span class="font-23">Asset Idle</span>
+                <div class="dropdown-divider"></div>
+                <span class="f-green p-20 text-bold font-23">7600</span>
+                <br>
+                <span class="f-grey">Last Update</span>
+                <br>
+                <span class="f-grey">31 December 2024</span>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="details-container bg-white text-center">
+                <span class="font-23">Asset Occuipt</span>
+                <div class="dropdown-divider"></div>
+                <span class="f-orange p-20 text-bold font-23">3400</span>
+                <br>
+                <span class="f-grey">Last Update</span>
+                <br>
+                <span class="f-grey">31 December 2024</span>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="details-container bg-white text-center">
+                <span class="font-23">Asset Lost</span>
+                <div class="dropdown-divider"></div>
+                <span class="f-red p-20 text-bold font-23">112</span>
+                <br>
+                <span class="f-grey">Last Update</span>
+                <br>
+                <span class="f-grey">31 December 2024</span>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="details-container bg-white text-center">
+                <span class="font-23">Device Inactive</span>
+                <div class="dropdown-divider"></div>
+                <span class="f-red p-20 text-bold font-23">29</span>
+                <br>
+                <span class="f-grey">Last Update</span>
+                <br>
+                <span class="f-grey">31 December 2024</span>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-40">
+        <div class="col-lg-4">
+            <div class="details-container">
+                <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+            </div>
+                
+        </div>
+        <div class="col-lg-8">
+            <div class="details-container">
+                <canvasjs-chart [options]="barChartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+            </div>
+        </div>
+    </div>
+
+</div>

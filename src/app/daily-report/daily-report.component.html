@@ -1,0 +1,351 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+  <div class="row">
+    <!-- Maintenance Inspection -->
+    <div class="col-md-6 mb-5">
+      <h4>Maintenance Inspection</h4>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Technician</th>
+            <th>Date</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Engine Hour</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of maintenanceData()">
+            <td>{{ item.maintenance_technician_name_1 }}</td>
+            <td>{{ item.start_date | date : "dd-MM-yyyy" }}</td>
+            <td>{{ item.start_time | timeFormatted }}</td>
+            <td>{{ item.finish_time | timeFormatted }}</td>
+            <td>{{ item.engine_hour }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Simple Pagination Buttons -->
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize.maintenance"
+            (change)="getPaginatedMaintenanceData(1, pageSize.maintenance)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage.maintenance === 1"
+          (click)="
+            getPaginatedMaintenanceData(
+              currentPage.maintenance - 1,
+              pageSize.maintenance
+            )
+          "
+        >
+          Previous
+        </button>
+
+        <span
+          >Page {{ currentPage.maintenance }} of
+          {{ totalPage.maintenance }}</span
+        >
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="
+            currentPage.maintenance * pageSize.maintenance >=
+            maintenanceData().length
+          "
+          (click)="
+            getPaginatedMaintenanceData(
+              currentPage.maintenance + 1,
+              pageSize.maintenance
+            )
+          "
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <!-- Job Card -->
+    <div class="col-md-6 mb-5">
+      <h4>Job Card</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Job Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Hour Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of jobCardData()">
+            <td>{{ item.date }}</td>
+            <td>{{ item.job_type }}</td>
+            <td>{{ item.start_down | date : "HH:mm" }}</td>
+            <td>{{ item.release_time | date : "HH:mm" }}</td>
+            <td>{{ item.hour_reading }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize.jobCard"
+            (change)="getPaginatedJobCardData(1, pageSize.jobCard)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage.jobCard === 1"
+          (click)="
+            getPaginatedJobCardData(currentPage.jobCard - 1, pageSize.jobCard)
+          "
+        >
+          Previous
+        </button>
+
+        <span>Page {{ currentPage.jobCard }} of {{ totalPage.jobCard }}</span>
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="
+            currentPage.jobCard * pageSize.jobCard >= jobCardData().length
+          "
+          (click)="
+            getPaginatedJobCardData(currentPage.jobCard + 1, pageSize.jobCard)
+          "
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <!-- Monthly Verification -->
+    <div class="col-md-6 mb-5">
+      <h4>Monthly Asset Verification</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Job Title</th>
+            <th>Prepared By</th>
+            <th>Reviewed By</th>
+            <th>Site</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of monthlyVerificationData()">
+            <td>{{ item.date }}</td>
+            <td>{{ item.job_title }}</td>
+            <td>{{ item.prepared_by }}</td>
+            <td>{{ item.reviewed_by }}</td>
+            <td>{{ item.site }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize.monthly"
+            (change)="getPaginatedMonthlyData(1, pageSize.monthly)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage.monthly === 1"
+          (click)="
+            getPaginatedMonthlyData(currentPage.monthly - 1, pageSize.monthly)
+          "
+        >
+          Previous
+        </button>
+
+        <span>Page {{ currentPage.monthly }} of {{ totalPage.monthly }}</span>
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="
+            currentPage.monthly * pageSize.monthly >=
+            monthlyVerificationData().length
+          "
+          (click)="
+            getPaginatedMonthlyData(currentPage.monthly + 1, pageSize.monthly)
+          "
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <!-- Work Order -->
+    <div class="col-md-6 mb-5">
+      <h4>Work Order</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Fleet Manager</th>
+            <th>Location</th>
+            <th>Order #</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of workOrderData()">
+            <td>{{ item.date_time | date }}</td>
+            <td>
+              {{ item.fleet_manager.first_name }}
+              {{ item.fleet_manager.last_name }}
+            </td>
+            <td>{{ item.contract.name }} - {{ item.contract.location }}</td>
+            <td>{{ item.work_order_number }}</td>
+            <td>{{ item.priority }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize.workOrder"
+            (change)="getPaginatedWorkOrderData(1, pageSize.workOrder)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage.workOrder === 1"
+          (click)="
+            getPaginatedWorkOrderData(
+              currentPage.workOrder - 1,
+              pageSize.workOrder
+            )
+          "
+        >
+          Previous
+        </button>
+
+        <span
+          >Page {{ currentPage.workOrder }} of {{ totalPage.workOrder }}</span
+        >
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="
+            currentPage.workOrder * pageSize.workOrder >= workOrderData().length
+          "
+          (click)="
+            getPaginatedWorkOrderData(
+              currentPage.workOrder + 1,
+              pageSize.workOrder
+            )
+          "
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <!-- Scheduler -->
+    <div class="col-md-6 mb-5">
+      <h4>Scheduler</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Current Odometer</th>
+            <th>Next Odometer</th>
+            <th>Driver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of schedulerData()">
+            <td>{{ item.date | date }}</td>
+            <td>{{ item.currentpmodo }}</td>
+            <td>{{ item.nextpmodo }}</td>
+            <td>{{ item.driver.first_name }} {{ item.driver.last_name }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize.scheduler"
+            (change)="getPaginatedSchedulerData(1, pageSize.scheduler)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage.scheduler === 1"
+          (click)="
+            getPaginatedSchedulerData(
+              currentPage.scheduler - 1,
+              pageSize.scheduler
+            )
+          "
+        >
+          Previous
+        </button>
+
+        <span
+          >Page {{ currentPage.scheduler }} of {{ totalPage.scheduler }}</span
+        >
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="
+            currentPage.scheduler * pageSize.scheduler >= schedulerData().length
+          "
+          (click)="
+            getPaginatedSchedulerData(
+              currentPage.scheduler + 1,
+              pageSize.scheduler
+            )
+          "
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

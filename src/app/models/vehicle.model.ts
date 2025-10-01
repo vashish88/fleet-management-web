@@ -1,0 +1,20 @@
+export interface Vehicle {
+  plate_number?: string | null;
+  make?: string | null;
+  model?: string | null;
+  year?: string | null;
+  category?: string | null;
+  type?: string | null;
+  toll_rating?: number | null;
+  status?: string | null;
+  site_location?: string | null;
+  insurance_expiry_date?: string | null;
+  istimara_expiry_date?: string | null;
+  operating_card_expiry_date?: string | null;
+  mpvi_expiry_date?: string | null;
+  mileage?: string | null;
+  last_service_date?: string | null;
+  next_service_due?: string | null;
+  created_at?: string | null;
+  pdf_upload?: File | null;
+}

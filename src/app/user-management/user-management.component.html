@@ -3,127 +3,159 @@
 <div class="container-fluid">
     <h2>User Management</h2>
     <div class="row">
-        <div class="col-lg-6">
+        <div class="col-lg-4">
             <h5><b>Add New User</b></h5>
             <form [formGroup]="profileForm">
                 <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="staticEmail2" class="form-label" >Name</label>
+                    <div class="col-lg-5">
+                        <label for="staticEmail2" class="form-label" >First Name</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="name">
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="first_name">
                     </div>
                 </div>
                 <div class="row g-3">
-                    <div class="col-lg-3">
+                    <div class="col-lg-5">
+                        <label for="staticEmail2" class="form-label" >Last Name</label>
+                    </div>
+                    :
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="last_name">
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-5">
                         <label for="staticEmail2" class="form-label">Email</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="staticEmail2" >
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="staticEmail2" formControlName="email">
                     </div>
                 </div>
                 <div class="row g-3">
-                    <div class="col-lg-3">
+                    <div class="col-lg-5">
                         <label for="staticEmail2" class="form-label">Phone Number</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="staticEmail2" >
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" formControlName="phone_number">
                     </div>
                 </div>
+
                 <div class="row g-3">
-                    <div class="col-lg-3">
-                        <label for="staticEmail2" class="form-label">Unit</label>
-                    </div>
-                    :
-                    <div class="col-lg-8">
-                        <select class="form-control form-input" name="" id="">
-                            <option value=""></option>
-                        </select>
-                    </div>
-                </div>
-                <div class="row g-3">
-                    <div class="col-lg-3">
+                    <div class="col-lg-5">
                         <label for="staticEmail2" class="form-label">Username</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="username" >
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="username"  formControlName="username">
                     </div>
                 </div>
                 <div class="row g-3">
-                    <div class="col-lg-3">
+                    <div class="col-lg-5">
                         <label for="staticEmail2" class="form-label">Password</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <input type="text" class="form-control form-input" id="password" >
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="password" formControlName="password" >
                     </div>
                 </div>
                 <div class="row g-3">
-                    <div class="col-lg-3">
+                    <div class="col-lg-5">
+                        <label for="staticEmail2" class="form-label">HR Number</label>
+                    </div>
+                    :
+                    <div class="col-lg-6">
+                        <input type="text" class="form-control form-input" id="hr_number" formControlName="hr_number" >
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-5">
+                        <label for="staticEmail2" class="form-label">Status</label>
+                    </div>
+                    :
+                    <div class="col-lg-6">
+                        <select class="form-control form-input" formControlName="status" name="" id="">
+                            <option value="ENABLED">Active</option>
+                            <option value="DISABLED">InActive</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- <div class="row g-3">
+                    <div class="col-lg-5">
+                        <label for="staticEmail2" class="form-label">Site</label>
+                    </div>
+                    :
+                    <div class="col-lg-6">
+                        <select class="form-control form-input" formControlName="unit" name="" id="">
+                            <option *ngFor="let item of sites" [value]="item.name">{{item.name}}</option>
+                        </select>
+                    </div>
+                </div> -->
+                <div class="row g-3">
+                    <div class="col-lg-5">
                         <label for="staticEmail2" class="form-label">Access Roles</label>
                     </div>
                     :
-                    <div class="col-lg-8">
-                        <select class="form-control form-input" name="" id="">
-                            <option value="">Administrator</option>
-                            <option value="">Operator</option>
+                    <div class="col-lg-6">
+                        <select  class="form-control form-input" formControlName="role" name="" id="">
+                            <option *ngFor="let item of roles" [value]="item.name">{{item.name}}</option>
                         </select>
                     </div>
                 </div>
 
             </form>
-            <button class="btn btn-primary btn-register">Register</button>
+            <button class="btn btn-primary btn-register" *ngIf="register" (click)="registerUser()" style="margin-left: 15px;">Register</button>
+            <button class="btn btn-primary btn-register" *ngIf="!register" (click)="updateUser()">Update</button>
         </div>
-        <div class="col-lg-6">
+        <div class="col-lg-8">
             <h5><b>USER LIST</b></h5>
             <div class="input-group search-container">
-                <input type="text" class="form-control bg-white border-1 small search-bar" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
+                <input
+                  type="text"
+                  class="form-control bg-white border-1 small search-bar"
+                  placeholder="Search by name..."
+                  [(ngModel)]="searchText"
+                  (keyup.enter)="getAllUsers(1, pageSize, searchText)"
+                  aria-label="Search"
+                  aria-describedby="basic-addon2"
+                />
                 <div class="input-group-append">
-                    <button class="btn-search" type="button">
-                        <i class="fas fa-search fa-sm"></i>
-                    </button>
+                  <button class="btn-search" type="button" (click)="getAllUsers(1, pageSize, searchText)">
+                    <i class="fas fa-search fa-sm"></i>
+                  </button>
                 </div>
-                <br>
-            </div>
+              </div>
             <table class="table table-striped">
                 <thead>
                   <tr>
-                    <th scope="col">USER</th>
+                    <th scope="col">Name</th>
                     <th scope="col">Username</th>
                     <th scope="col">Password</th>
+                    <th scope="col">HR Number</th>
+                    <th scope="col">Phone</th>
                     <th scope="col">Roles</th>
-                    <th scope="col">Unit</th>
+                    <th scope="col">Status</th>
+                    <!-- <th scope="col">Site</th> -->
                     <th scope="col">Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td scope="row">Al Waleed</td>
-                    <td>Al</td>
+                <tbody *ngIf="users.length > 0">
+                  <tr *ngFor="let item of users">
+                    <td scope="row">{{ item.first_name }} {{ item.last_name }}</td>
+                    <td>{{ item.username }}</td>
                     <td>*********</td>
-                    <td>Administrator</td>
-                    <td>HQ</td>
-                    <td><a href="">Modify</a></td>
-                  </tr>
-                  <tr>
-                    <td scope="row">Adam</td>
-                    <td>Ad</td>
-                    <td>*********</td>
-                    <td>Operator</td>
-                    <td>HQ</td>
-                    <td><a href="">Modify</a></td>
-                  </tr>
-                  <tr>
-                    <td scope="row">Mohammed</td>
-                    <td>Mo</td>
-                    <td>*********</td>
-                    <td>Operator</td>
-                    <td>Region</td>
-                    <td><a href="">Modify</a></td>
+                    <td>{{ item.hr_number }}</td>
+                    <td>{{ item.phone_number }}</td>
+                    <td>{{ item.roles[0]?.name }}</td>
+                    <td>{{ item.status == 'ENABLED' ? 'Active' : 'InActive' }}</td>
+                    <!-- <td>{{ item.unit }}</td> -->
+                        <td>
+                            <a href="#" (click)="edit(item, $event)"><i class="bi bi-pencil"></i></a>
+                            &nbsp;
+                            <a href="#" (click)="delete(item, $event)"><i class="bi bi-trash3"></i></a>
+                        </td>
                   </tr>
                 </tbody>
               </table>
@@ -131,24 +163,37 @@
                 <div class="col-lg-6">
                     <div class="select-row">
                         <span>Number of rows</span>
-                        <select name="" class="form-control form-input" id="">
-                            <option value="10" selected>10</option>
-                            <option value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
+                        <select class="form-control form-input" [(ngModel)]="pageSize" (change)="getAllUsers(1, pageSize)">
+                            <option [value]="10">10</option>
+                            <option [value]="25">25</option>
+                            <option [value]="50">50</option>
+                            <option [value]="100">100</option>
+                          </select>
                       </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="pagination">
-                        <span><i class="bi bi-chevron-bar-left"></i></span>
-                        <span><i class="bi bi-chevron-left"></i></span>
-                        <span>1</span>
-                        <span><i class="bi bi-chevron-right"></i></span>
-                        <span><i class="bi bi-chevron-bar-right"></i></span>
+                        <button class="btn btn-sm" (click)="getAllUsers(1)" [disabled]="currentPage === 1">
+                          « First
+                        </button>
+                        <button class="btn btn-sm" (click)="getAllUsers(currentPage - 1)" [disabled]="currentPage === 1">
+                          ‹ Prev
+                        </button>
+                      
+                        <span>Page {{ currentPage }} of {{ totalPages }}</span>
+                      
+                        <button class="btn btn-sm" (click)="getAllUsers(currentPage + 1)" [disabled]="currentPage === totalPages">
+                          Next ›
+                        </button>
+                        <button class="btn btn-sm" (click)="getAllUsers(totalPages)" [disabled]="currentPage === totalPages">
+                          Last »
+                        </button>
                       </div>
                 </div>
               </div>
         </div>
     </div>
+</div>
+<div *ngIf="isLoading" class="spinner-overlay">
+    <div class="spinner"></div>
 </div>

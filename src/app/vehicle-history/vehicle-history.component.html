@@ -1,0 +1,81 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label for="">Select a Vehicle</label>
+      <ng-select
+        [items]="vehicleData()"
+        bindLabel="plate_number"
+        bindValue="id"
+        placeholder="Select or search asset"
+        [(ngModel)]="selectedVehicleId"
+        [searchable]="true"
+        (change)="onAssetFilterChange()"
+      >
+      </ng-select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-5">
+      <h4>Prestart Inspection</h4>
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Starting Odometer</th>
+            <th>Ending Odometer</th>
+            <th>Date Defects Corrected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of inspectionData()">
+            <td>{{ item.inspection_date | date }}</td>
+            <td>{{ item.start_time | date : "shortTime" }}</td>
+            <td>{{ item.end_time | date : "shortTime" }}</td>
+            <td>{{ item.odometer_reading }}</td>
+            <td>{{ item.ending_odometer }}</td>
+            <td>{{ item.date_defects_corrected | date }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Simple Pagination Buttons -->
+      <div class="d-flex justify-content-between">
+        <div class="select-row">
+          <span>Number of rows</span>
+          <select
+            class="form-control form-input"
+            [(ngModel)]="pageSize"
+            (change)="getPaginatedInspectionData(1, pageSize)"
+          >
+            <option [value]="10">10</option>
+            <option [value]="25">25</option>
+            <option [value]="50">50</option>
+            <option [value]="100">100</option>
+          </select>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage === 1"
+          (click)="getPaginatedInspectionData(currentPage - 1, pageSize)"
+        >
+          Previous
+        </button>
+
+        <span>Page {{ currentPage }} of {{ totalPage }}</span>
+
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [disabled]="currentPage * pageSize >= (inspectionData()?.length || 0)"
+          (click)="getPaginatedInspectionData(currentPage + 1, pageSize)"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,5 +1,5 @@
 <app-nav-bar-main></app-nav-bar-main>
-<div class="container-fluid">
+<!-- <div class="container-fluid">
     <div class="row menu">
         <div class="col-lg-3">
             <ul>
@@ -9,30 +9,101 @@
         <div class="col-lg-3">
             <ul>
                 <li class="dashboard-title">TRACKING</li>
-                <li>Asset Tracking</li>
-                <li>Asset Tracking LOG</li>
+                <li><a class="button" routerLink="/tracking">Asset Tracking</a></li>
+                <li><a class="button" routerLink="/asset-tracking-log">Asset Tracking List</a></li>
+                <li><a class="button" routerLink="/vehicle-tracking">Vehicle Tracking</a></li>
+                <li><a class="button" routerLink="/vehicle-tracking-log">Vehicle Tracking List</a></li>
             </ul>
         </div>
         <div class="col-lg-3">
             <ul>
-                <li class="dashboard-title">REPORTING</li>
-                <li>Asset Dashboard</li>
-                <li>Driver Reporting</li>
-                <li>Driver Absence</li>
+                <li class="dashboard-title">MANAGEMENT</li>
+                <li><a class="button" routerLink="/asset-reporting">Asset Management</a></li>
+                <li><a class="button" routerLink="/vehicle-reporting">Vehicle Management</a></li>
+                <li><a class="button" routerLink="/driver-attendance">Driver Attendance</a></li>
+                <li><a class="button" routerLink="/report-management">Report Management</a></li>
             </ul>
         </div>
         <div class="col-lg-3">
             <ul>
                 <li class="dashboard-title">CONFIGURATION</li>
-                <li><a class="button" routerLink="/asset-registration">Device Asset Register</a></li>
-                <li><a class="button" routerLink="/vehicle-registration">OBU Vehicle Register</a></li>
+                <li><a class="button" routerLink="/asset-registration">Asset Registration</a></li>
+                <li><a class="button" routerLink="/vehicle-registration">Vehicle Registration</a></li>
                 <li><a class="button" routerLink="/user-management">User Management</a></li>
-                <li>Device Access</li>
+                <li><a class="button" routerLink="/roles">Roles Management</a></li>
+                <li><a class="button" routerLink="/sites">Sites Management</a></li>
             </ul>
         </div>
     </div>
 
     
+</div> -->
+
+<main class="main">
+  <div class="card">
+    <h2><i class="fas fa-chart-line"></i> DASHBOARD</h2>
+    <a routerLink="/overview"><i class="fas fa-tachometer-alt"></i> Overview</a>
+    <a routerLink="/asset-history"
+      ><i class="fa fa-history"></i> Asset History</a
+    >
+    <a routerLink="/vehicle-history"
+      ><i class="fa fa-list-alt"></i> Vehicle History</a
+    >
+    <a routerLink="/daily-report"
+      ><i class="fa fa-folder-open"></i> Daily Report</a
+    >
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-map-marker-alt"></i> TRACKING</h2>
+    <a routerLink="/tracking"><i class="fas fa-cube"></i> Asset Tracking</a>
+    <a routerLink="/asset-tracking-log"
+      ><i class="fas fa-list"></i> Asset Tracking List</a
+    >
+    <a routerLink="/vehicle-tracking"
+      ><i class="fas fa-car"></i> Vehicle Tracking</a
+    >
+    <a routerLink="/vehicle-tracking-log"
+      ><i class="fas fa-list-alt"></i> Vehicle Tracking List</a
+    >
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-cogs"></i> MANAGEMENT</h2>
+    <a routerLink="/asset-reporting"
+      ><i class="fas fa-boxes"></i> Asset Management</a
+    >
+    <a routerLink="/vehicle-reporting"
+      ><i class="fas fa-truck"></i> Vehicle Management</a
+    >
+    <a routerLink="/forms-management"
+      ><i style="margin-right: 16px" class="fas fa-file"></i> Forms
+      Management</a
+    >
+    <a routerLink="/driver-attendance"
+      ><i class="fas fa-user-check"></i> Driver Attendance</a
+    >
+    <a routerLink="/report-management"
+      ><i class="fas fa-file-alt" style="margin-right: 13px"></i> Report
+      Management</a
+    >
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-tools"></i> CONFIGURATION</h2>
+    <a routerLink="/asset-registration"
+      ><i class="fas fa-plus-square"></i> Asset Registration</a
+    >
+    <a routerLink="/vehicle-registration"
+      ><i class="fas fa-plus-circle"></i> Vehicle Registration</a
+    >
+    <a routerLink="/user-management"
+      ><i class="fas fa-users-cog"></i> User Management</a
+    >
+    <a routerLink="/roles"><i class="fas fa-user-tag"></i> Roles Management</a>
+    <a routerLink="/sites"><i class="fas fa-map"></i> Contracts Management</a>
+  </div>
+</main>
+<div style="background-color: #832428">
+  <img src="assets/img/fleet_logo.png" class="image-css" alt="" />
 </div>
-
-

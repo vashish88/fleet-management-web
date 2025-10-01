@@ -1,0 +1,72 @@
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+  <h5><b>Forms Management</b></h5>
+  <div class="row">
+    <div class="container mt-4">
+      <form (ngSubmit)="uploadForm()" #formRef="ngForm">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="formName"
+              name="formName"
+              placeholder="Enter form name"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <input
+              type="file"
+              class="form-control"
+              (change)="onFileSelected($event)"
+              required
+            />
+          </div>
+          <div class="col-md-4">
+            <button
+              class="btn btn-primary"
+              [disabled]="!formName || !selectedFile"
+            >
+              Upload
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Form Name</th>
+
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let form of uploadedForms">
+            <td>{{ form.file_name }}</td>
+            <td>
+              <button
+                style="margin-right: 20px"
+                title="Download this form"
+                class="btn btn-sm btn-outline-primary"
+                (click)="downloadForm(form)"
+              >
+                <i class="fas fa-file-download"></i>
+              </button>
+
+              <button
+                title="Delete this form"
+                class="btn btn-sm btn-outline-primary"
+                (click)="deleteForm(form.id)"
+              >
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

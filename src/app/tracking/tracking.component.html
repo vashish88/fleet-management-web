@@ -1,1 +1,95 @@
-<p>tracking works!</p>
+<app-nav-bar-main></app-nav-bar-main>
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="details-container">
+                <div class="row">
+                    <div class="col-6" style="text-align: center;margin-top: 40px;">
+                        <span class="font-23 f-blue">Asset Tracking</span>
+                        <br>
+                        <span class="font-9 f-grey">Last Update 21 DEC 2024</span>
+                    </div>
+                    <div class="col-lg-6">
+                        <img width="150px" src="assets/img/asset.png">
+                    </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <span class="text-bold">11,000</span>
+                        <br>
+                        <span class="f-grey">Total Container</span>
+                    </div>
+                    <div class="col-lg-4">
+                        <span class="text-bold f-green">7600</span>
+                        <br>
+                        <span class="f-grey">Container Idle</span>
+                    </div>  
+                    <div class="col-lg-4">
+                        <span class="text-bold f-red">3400</span>
+                        <br>
+                        <span class="f-grey">Container Occuipt</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="details-container">
+                <div class="row">
+                    <div class="col-6" style="text-align: center;margin-top: 40px;">
+                        <span class="font-23 f-blue">Vehicle Tracking</span>
+                        <br>
+                        <span class="font-9 f-grey">Last Update 17 Nov 2021</span>
+                    </div>
+                    <div class="col-lg-6">
+                        <img width="150px" src="assets/img/vehicle.png">
+                    </div>
+                </div>
+                
+                <div class="dropdown-divider"></div>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <span class="text-bold">25</span>
+                        <br>
+                        <span class="f-grey">Total Vehicles</span>
+                    </div>
+                    <div class="col-lg-3">
+                        <span class="text-bold f-green">6</span>
+                        <br>
+                        <span class="f-grey">Vehicles Idle</span>
+                    </div>  
+                    <div class="col-lg-3">
+                        <span class="text-bold f-blue">17</span>
+                        <br>
+                        <span class="f-grey">Vehicles Out</span>
+                    </div>
+                    <div class="col-lg-3">
+                        <span class="text-bold">27</span>
+                        <br>
+                        <span class="f-grey">Total Order</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+    </div>
+    <div class="row mt-40">
+        <div class="col-lg-6">
+            <div class="details-container">
+                <canvasjs-chart [options]="barChartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+            </div>
+
+                
+        </div>
+        <div class="col-lg-6">
+            <div class="details-container">
+                <canvasjs-chart [options]="lineChartOptions" [styles]="{width: '100%', height:'560px'}"></canvasjs-chart>
+            </div>
+        </div>
+    </div>
+
+</div>
