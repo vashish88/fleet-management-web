@@ -54,12 +54,21 @@ export class FormsManagementComponent implements OnInit {
     }
   }
 
+  viewForm(form: any) {
+    this.formService.downloadFile(form.id).subscribe((blob) => {
+      const objectUrl = URL.createObjectURL(blob);
+      window.open(objectUrl, '_blank');
+      // Note: We don't revoke the URL immediately as it's being used in a new tab
+      // The browser will clean it up when the tab is closed
+    });
+  }
+
   downloadForm(form: any) {
     this.formService.downloadFile(form.id).subscribe((blob) => {
       const a = document.createElement('a');
       const objectUrl = URL.createObjectURL(blob);
       a.href = objectUrl;
-      a.download = form.file_name; // 👈 downloaded filename
+      a.download = form.file_name;
       a.click();
       URL.revokeObjectURL(objectUrl);
     });
