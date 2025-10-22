@@ -402,51 +402,45 @@ export class VehicleRegistrationComponent implements OnInit {
 
   viewPdfistimara(data: any, event: MouseEvent) {
     event.preventDefault();
-    this.vehicleService.downloadPdfistimara(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfistimara(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_Istimara.pdf`;
+      link.click();
     });
   }
 
   viewPdfinsurance(data: any, event: MouseEvent) {
     event.preventDefault();
-    this.vehicleService
-      .downloadPdfinsurance(data.id)
-      .subscribe((data: Blob) => {
-        console.log(data);
-        const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
-        const link = document.createElement('a');
-        link.href = fileURL; // Set the URL to the Blob
-        link.download = 'your-file.pdf'; // Set a default file name for the download
-        link.click(); // Trigger the download
-      });
+    this.vehicleService.downloadPdfinsurance(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_Insurance.pdf`;
+      link.click();
+    });
   }
 
   viewPdfcard(data: any, event: MouseEvent) {
     event.preventDefault();
-    this.vehicleService.downloadPdfcard(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfcard(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_Operating_Card.pdf`;
+      link.click();
     });
   }
 
   viewPdfmpvi(data: any, event: MouseEvent) {
     event.preventDefault();
-    this.vehicleService.downloadPdfmpvi(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfmpvi(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_MPVI.pdf`;
+      link.click();
     });
   }
 }
