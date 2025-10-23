@@ -23,7 +23,8 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { InspectionStatusPipe } from '../inspection-status.pipe';
 import { userService } from '../services/user.service';
 import { TimeFormatPipe } from '../time-format.pipe';
-import { tap } from 'rxjs';
+import { forkJoin, tap } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 export interface report {
   id: string;
@@ -153,7 +154,7 @@ export class ReportManagementComponent implements OnInit {
   ];
 
   item: any;
-
+  selectedId!: number;
   constructor(
     @Inject(PLATFORM_ID) private platformId: any,
     private reportService: reportService,
@@ -162,7 +163,8 @@ export class ReportManagementComponent implements OnInit {
     private assetService: assetService,
     private contractService: siteService,
     private sanitizer: DomSanitizer,
-    private userService: userService
+    private userService: userService,
+    private route: ActivatedRoute
   ) {}
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -171,9 +173,16 @@ export class ReportManagementComponent implements OnInit {
         this.getAllUsers();
         this.getAssets();
       }, 0);
-      setTimeout(() => {
-        this.getAllReports();
-      }, 4);
+      this.getAllReports().then(() => {
+        this.route.queryParams.subscribe((params) => {
+          const modalType = params['modal'];
+          const id = +params['id'];
+
+          if (modalType && id) {
+            this.tryOpenModal(modalType, id);
+          }
+        });
+      });
     }
     if (this.reportCategories.length > 0) {
       this.selectedCategory = this.reportCategories[0].subcategories[0];
@@ -205,6 +214,12 @@ export class ReportManagementComponent implements OnInit {
   selectSubcategory(category: any, subcategory: any) {
     this.selectedCategory = category;
     this.selectedSubcategory = subcategory;
+    this.resetSearchJobCard();
+    this.resetSearchMaintenace();
+    this.resetSearchPrestart();
+    this.resetSearchScheduler();
+    this.resetSearchVerification();
+    this.resetSearchWorkOrder();
   }
 
   viewReport(type: any, reportId: string) {
@@ -237,76 +252,84 @@ export class ReportManagementComponent implements OnInit {
     }
   }
 
-  getAllReports() {
-    this.reportService.getAllInspections().subscribe((inspections) => {
-      this.prestarts = inspections.data;
-      const updatedInspections = inspections.data.map((inspection: any) => ({
-        ...inspection,
-        title: 'Prestart Inspection Report Id',
-        report_type: 'prestart',
-      }));
+  async getAllReports() {
+    return new Promise<void>((resolve) => {
+      forkJoin({
+        inspections: this.reportService.getAllInspections(),
+        maintenances: this.reportService.getAllMaintenance(),
+        monthly: this.reportService.getAllMonthly(),
+        jobcards: this.reportService.getAllJobcard(),
+        workorders: this.reportService.getAllWorkOrder(),
+        schedulers: this.reportService.getAllSchedulers(),
+      }).subscribe((results) => {
+        // Prestart
+        this.prestarts = results.inspections.data;
+        const updatedInspections = this.prestarts.map((inspection: any) => ({
+          ...inspection,
+          title: 'Prestart Inspection Report Id',
+          report_type: 'prestart',
+        }));
+        this.assignReportsToSubcategory('prestart', updatedInspections);
 
-      this.assignReportsToSubcategory('prestart', updatedInspections);
+        // Maintenance
+        this.maintenances = results.maintenances.data;
+        const updatedMaintenance = this.maintenances.map((m: any) => ({
+          ...m,
+          title: 'Maintenance Report Id',
+          report_type: 'maintenance',
+        }));
+        this.assignReportsToSubcategory('maintenance', updatedMaintenance);
+
+        // Monthly Asset
+        this.monthlyassets = results.monthly.data;
+        const updatedMonthly = this.monthlyassets.map((m: any) => ({
+          ...m,
+          title: 'Monthly Asset Verification Id',
+          report_type: 'monthly_asset',
+        }));
+        this.assignReportsToSubcategory('monthly_asset', updatedMonthly);
+
+        // Jobcards
+        this.jobcards = results.jobcards.data;
+        const updatedJobcards = this.jobcards.map((jc: any) => ({
+          ...jc,
+          title: 'Job Card Id',
+          report_type: 'job',
+        }));
+        this.assignReportsToSubcategory('job', updatedJobcards);
+
+        // Work Orders
+        this.workorders = results.workorders.map((wo: any) => ({
+          ...wo,
+          title: 'Work Order Id',
+          report_type: 'workorder',
+        }));
+
+        // Schedulers
+        this.schedulers = results.schedulers.map((s: any) => ({
+          ...s,
+          title: 'Scheduler Id',
+          report_type: 'scheduler',
+          time_of_the_form: s.time_of_the_form
+            ? new Date(s.time_of_the_form)
+                .toISOString()
+                .slice(0, 19)
+                .replace('T', ' ')
+            : null,
+          date: s.date ? s.date.split('T')[0] : null,
+        }));
+
+        resolve(); // 👈 finished loading all reports
+      });
     });
+  }
 
-    this.reportService.getAllMaintenance().subscribe((maintenances) => {
-      this.maintenances = maintenances.data;
-      const updatedMaintenance = maintenances.data.map((maintenance: any) => ({
-        ...maintenance,
-        title: 'Maintenance Report Id',
-        report_type: 'maintenance',
-      }));
+  resetSearchPrestart() {
+    this.prestartPlate = '';
+    this.prestartDate = '';
+    this.prestartDriver = '';
 
-      this.assignReportsToSubcategory('maintenance', updatedMaintenance);
-    });
-
-    this.reportService.getAllMonthly().subscribe((response) => {
-      this.monthlyassets = response.data;
-      const updatedMonthlyAsset = response.data.map((maintenance: any) => ({
-        ...maintenance,
-        title: 'Monthly Asset Verification Id',
-        report_type: 'monthly_asset',
-      }));
-
-      this.assignReportsToSubcategory('monthly_asset', updatedMonthlyAsset);
-    });
-
-    this.reportService.getAllJobcard().subscribe((response) => {
-      this.jobcards = response.data;
-      const updatedJobcard = response.data.map((maintenance: any) => ({
-        ...maintenance,
-        title: 'Job Card Id',
-        report_type: 'job',
-      }));
-
-      this.assignReportsToSubcategory('job', updatedJobcard);
-    });
-
-    this.reportService.getAllWorkOrder().subscribe((response) => {
-      this.workorders = response;
-      const updatedWorkOrders = response.map((workO: any) => ({
-        ...workO,
-        title: 'Worder Order Id',
-        report_type: 'workorder',
-      }));
-    });
-
-    this.reportService.getAllSchedulers().subscribe((response) => {
-      this.schedulers = response;
-      const updatedWorkOrders = response.map((workO: any) => ({
-        ...workO,
-        title: 'Scheduler Id',
-        report_type: 'scheduler',
-        time_of_the_form: workO.time_of_the_form
-          ? new Date(workO.time_of_the_form)
-              .toISOString()
-              .slice(0, 19)
-              .replace('T', ' ')
-          : null,
-        date: workO.date ? workO.date.split('T')[0] : null,
-      }));
-      this.schedulers = updatedWorkOrders;
-    });
+    this.searchPrestart();
   }
 
   searchPrestart() {
@@ -326,6 +349,13 @@ export class ReportManagementComponent implements OnInit {
 
         this.assignReportsToSubcategory('prestart', updatedInspections);
       });
+  }
+
+  resetSearchMaintenace() {
+    this.maintenanceStart = '';
+    this.maintenanceEnd = '';
+    this.maintenaceAssetNumber = '';
+    this.searchMaintenace();
   }
 
   searchMaintenace() {
@@ -349,6 +379,11 @@ export class ReportManagementComponent implements OnInit {
       });
   }
 
+  resetSearchVerification() {
+    this.verificationDate = '';
+    this.searchVerification();
+  }
+
   searchVerification() {
     this.reportService
       .getAllMonthly(this.verificationDate)
@@ -362,6 +397,12 @@ export class ReportManagementComponent implements OnInit {
 
         this.assignReportsToSubcategory('monthly_asset', updatedMonthlyAsset);
       });
+  }
+
+  resetSearchJobCard() {
+    this.jobCardDate = '';
+    this.jobCardAssetNumber = '';
+    this.searchJobCard();
   }
 
   searchJobCard() {
@@ -379,6 +420,12 @@ export class ReportManagementComponent implements OnInit {
       });
   }
 
+  resetSearchWorkOrder() {
+    this.workOrderDate = '';
+    this.workOrderAssetNumber = '';
+    this.searchWorkOrder();
+  }
+
   searchWorkOrder() {
     this.reportService
       .getAllWorkOrder(this.workOrderDate, this.workOrderAssetNumber)
@@ -390,6 +437,13 @@ export class ReportManagementComponent implements OnInit {
           report_type: 'workorder',
         }));
       });
+  }
+
+  resetSearchScheduler() {
+    this.schedulerDate = '';
+    this.schedulerAssetNumber = '';
+    this.schedulerDriver = '';
+    this.searchScheduler();
   }
 
   searchScheduler() {
@@ -589,6 +643,67 @@ export class ReportManagementComponent implements OnInit {
     // Open modal
     // @ts-ignore
     jQuery(this.reportSchedulerModal?.nativeElement).modal('show');
+  }
+
+  tryOpenModal(type: string, id: number) {
+    switch (type.toLowerCase()) {
+      case 'inspection':
+        this.waitForDataAndOpen(
+          this.prestarts,
+          id,
+          this.openPrestartModal.bind(this)
+        );
+        break;
+      case 'heavy-vehicle-service':
+        this.waitForDataAndOpen(
+          this.maintenances,
+          id,
+          this.openMaintenanceInspectionModal.bind(this)
+        );
+        break;
+      case 'jobcard':
+        this.waitForDataAndOpen(
+          this.jobcards,
+          id,
+          this.openJobCardModal.bind(this)
+        );
+        break;
+      case 'monthly-asset-verification':
+        this.waitForDataAndOpen(
+          this.monthlyassets,
+          id,
+          this.openAssetVerificationModal.bind(this)
+        );
+        break;
+      case 'scheduler':
+        this.waitForDataAndOpen(
+          this.schedulers,
+          id,
+          this.openSchedulerModal.bind(this)
+        );
+        break;
+      case 'workorder':
+        this.waitForDataAndOpen(
+          this.workorders,
+          id,
+          this.openWorkOrderModal.bind(this)
+        );
+        break;
+    }
+  }
+
+  waitForDataAndOpen(
+    collection: any[],
+    id: number,
+    openFn: (item: any) => void
+  ) {
+    const interval = setInterval(() => {
+      const item = collection?.find((r) => r.id === id);
+      if (item) {
+        clearInterval(interval);
+        openFn(item);
+      }
+    }, 200);
   }
 
   closeModal() {

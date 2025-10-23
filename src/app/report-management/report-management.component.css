@@ -157,3 +157,8 @@ table {
 .mt-31 {
   margin-top: 31px;
 }
+
+.table thead th,
+.table tbody td {
+  white-space: nowrap !important;
+}

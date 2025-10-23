@@ -3,7 +3,7 @@ import { AuthService } from '../services/auth.service';
 import { userService } from '../services/user.service';
 import { notificationService } from '../services/notification.service';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Route, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { interval, Subscription, switchMap } from 'rxjs';
 import { DynamicModalComponent } from '../components/dynamic-modal/dynamic-modal.component';
@@ -28,9 +28,14 @@ export class NavBarMainComponent {
   modalTitle: string = '';
   selectedNotification: any = null;
 
+  currentPage = 1;
+  lastPage = 1;
+  isLoading = false;
+
   constructor(
     private userService: userService,
-    private notificationService: notificationService
+    private notificationService: notificationService,
+    private router: Router
   ) {
     this.userService.getCurrentUser().subscribe((response) => {
       console.log(response);
@@ -41,6 +46,13 @@ export class NavBarMainComponent {
       this.initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
 
       this.fetchNotifications();
+      this.notificationSubscription = interval(5000)
+        .pipe(
+          switchMap(() =>
+            this.notificationService.getAllNotifications(this.currentPage)
+          )
+        )
+        .subscribe((data) => this.processNotifications(data));
     });
   }
 
@@ -70,16 +82,49 @@ export class NavBarMainComponent {
       });
   }
 
-  fetchNotifications() {
-    this.notificationSubscription = interval(5000)
-      .pipe(switchMap(() => this.notificationService.getAllNotifications()))
-      .subscribe((data) => {
-        this.messages = data.data;
-        this.total_notifications = data.total;
+  private processNotifications(data: any) {
+    const unread = data.data
+      .filter((n: any) => !n.read_at)
+      .map((n: any) => ({
+        ...n,
+        data: {
+          ...n.data,
+          notification_id: n.id,
+        },
+      }));
+
+    this.messages = unread;
+    this.total_notifications = unread.length;
+    this.currentPage = data.current_page;
+    this.lastPage = data.last_page;
+    this.isLoading = false;
+  }
+
+  fetchNotifications(page: number = 1) {
+    this.isLoading = true;
+    this.notificationService
+      .getAllNotifications(page)
+      .subscribe((data: any) => {
+        this.processNotifications(data);
       });
   }
 
+  changePage(page: number, event: Event) {
+    event.preventDefault();
+    event.stopPropagation(); // prevent dropdown from closing
+
+    if (page < 1 || page > this.lastPage || page === this.currentPage) return;
+
+    this.fetchNotifications(page);
+  }
+
   openNotification(data: any) {
+    console.log(data);
+    this.router.navigate(['/report-management'], {
+      queryParams: { modal: data.type, id: data.id },
+    });
+    const notifId = data.notification_id;
+    this.notificationService.markAsRead(notifId).subscribe();
     let title = '';
     switch (data.type) {
       case 'App\\Notifications\\CreatedNotification':

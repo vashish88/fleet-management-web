@@ -366,10 +366,14 @@ export class AssetRegistrationComponent {
     event.preventDefault();
     this.assetService.downloadPdfistimara(data.id).subscribe((data: Blob) => {
       console.log(data);
+      const mimeType = data.type || 'application/octet-stream';
+      const extension = this.getExtensionFromMimeType(mimeType);
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const fileName = `istimara_${timestamp}.${extension}`;
       const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
       const link = document.createElement('a');
       link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
+      link.download = fileName; // Set a default file name for the download
       link.click(); // Trigger the download
     });
   }
@@ -378,10 +382,14 @@ export class AssetRegistrationComponent {
     event.preventDefault();
     this.assetService.downloadPdfinsurance(data.id).subscribe((data: Blob) => {
       console.log(data);
+      const mimeType = data.type || 'application/octet-stream';
+      const extension = this.getExtensionFromMimeType(mimeType);
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const fileName = `insurance${timestamp}.${extension}`;
       const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
       const link = document.createElement('a');
       link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
+      link.download = fileName; // Set a default file name for the download
       link.click(); // Trigger the download
     });
   }
@@ -390,10 +398,14 @@ export class AssetRegistrationComponent {
     event.preventDefault();
     this.assetService.downloadPdfcard(data.id).subscribe((data: Blob) => {
       console.log(data);
+      const mimeType = data.type || 'application/octet-stream';
+      const extension = this.getExtensionFromMimeType(mimeType);
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const fileName = `operating_card_${timestamp}.${extension}`;
       const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
       const link = document.createElement('a');
       link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
+      link.download = fileName; // Set a default file name for the download
       link.click(); // Trigger the download
     });
   }
@@ -402,11 +414,34 @@ export class AssetRegistrationComponent {
     event.preventDefault();
     this.assetService.downloadPdfmpvi(data.id).subscribe((data: Blob) => {
       console.log(data);
+      const mimeType = data.type || 'application/octet-stream';
+      const extension = this.getExtensionFromMimeType(mimeType);
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const fileName = `mpvi_${timestamp}.${extension}`;
       const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
       const link = document.createElement('a');
       link.href = fileURL; // Set the URL to the Blob
-      link.download = 'your-file.pdf'; // Set a default file name for the download
+      link.download = fileName; // Set a default file name for the download
       link.click(); // Trigger the download
     });
+  }
+
+  private getExtensionFromMimeType(mimeType: string): string {
+    const map: Record<string, string> = {
+      'application/pdf': 'pdf',
+      'application/msword': 'doc',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+        'docx',
+      'application/vnd.ms-excel': 'xls',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+        'xlsx',
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/gif': 'gif',
+      'application/zip': 'zip',
+      'text/plain': 'txt',
+      'text/csv': 'csv',
+    };
+    return map[mimeType] || 'bin';
   }
 }

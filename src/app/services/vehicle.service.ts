@@ -57,7 +57,7 @@ export class vehicleService {
       accept: 'application/pdf',
     });
     return this.http.get(
-      environment.apiUrl + `/api/vehicles/${id}/download-pdf-card`,
+      environment.apiUrl + `/api/vehicles/${id}/download-pdf-operating-cards`,
       { headers, responseType: 'blob' }
     );
   }

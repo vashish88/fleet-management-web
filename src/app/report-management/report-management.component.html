@@ -73,6 +73,12 @@
               </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchPrestart()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
                 (click)="downloadPrestart()"
               >
                 <i class="fa fa-download"></i>
@@ -283,6 +289,12 @@
                 (click)="searchMaintenace()"
               >
                 Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchMaintenace()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
               </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
@@ -548,6 +560,12 @@
               </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchVerification()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
                 (click)="downloadMonthlyAssets()"
               >
                 <i class="fa fa-download"></i>
@@ -613,6 +631,12 @@
             <div class="col-lg-3">
               <button class="btn btn-primary mt-31" (click)="searchJobCard()">
                 Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchJobCard()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
               </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
@@ -685,6 +709,12 @@
             <div class="col-lg-3">
               <button class="btn btn-primary mt-31" (click)="searchWorkOrder()">
                 Search
+              </button>
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchWorkOrder()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
               </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
@@ -768,7 +798,12 @@
               <button class="btn btn-primary mt-31" (click)="searchScheduler()">
                 Search
               </button>
-
+              <button
+                class="btn btn-primary mt-31 ml-2"
+                (click)="resetSearchScheduler()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
               <button
                 class="btn btn-primary mt-31 ml-2"
                 (click)="downloadScheduler()"

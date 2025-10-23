@@ -8,9 +8,19 @@ import { Observable } from 'rxjs';
 export class notificationService {
   constructor(private http: HttpClient) {}
 
-  getAllNotifications(): Observable<any> {
-    return this.http.get(environment.apiUrl + '/api/notifications', {
-      headers: { 'X-Skip-Loader': 'true' },
-    });
+  getAllNotifications(page: number): Observable<any> {
+    return this.http.get(
+      `${environment.apiUrl}/api/notifications?page=${page}`,
+      {
+        headers: { 'X-Skip-Loader': 'true' },
+      }
+    );
+  }
+
+  markAsRead(id: number): Observable<any> {
+    return this.http.post(
+      `${environment.apiUrl}/api/notifications/${id}/read`,
+      null
+    );
   }
 }

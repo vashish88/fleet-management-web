@@ -74,4 +74,11 @@ export class DriverAttendanceManagementComponent implements OnInit {
       window.URL.revokeObjectURL(url);
     });
   }
+
+  resetFilter() {
+    this.searchTerm = '';
+    this.toDate = '';
+    this.fromDate = '';
+    this.getAllAttendances();
+  }
 }
