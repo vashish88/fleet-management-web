@@ -402,71 +402,34 @@ export class VehicleRegistrationComponent implements OnInit {
 
   viewPdfistimara(data: any, event: MouseEvent) {
     event.preventDefault();
-
-    this.vehicleService.downloadPdfistimara(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const mimeType = data.type || 'application/octet-stream';
-      const extension = this.getExtensionFromMimeType(mimeType);
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const fileName = `istimara_${timestamp}.${extension}`;
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfistimara(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = fileName; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_Istimara.pdf`;
+      link.click();
     });
   }
 
   viewPdfinsurance(data: any, event: MouseEvent) {
     event.preventDefault();
-
-    this.vehicleService
-      .downloadPdfinsurance(data.id)
-      .subscribe((data: Blob) => {
-        console.log(data);
-        const mimeType = data.type || 'application/octet-stream';
-        const extension = this.getExtensionFromMimeType(mimeType);
-        const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-        const fileName = `insurance${timestamp}.${extension}`;
-        const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
-        const link = document.createElement('a');
-        link.href = fileURL; // Set the URL to the Blob
-        link.download = fileName; // Set a default file name for the download
-        link.click(); // Trigger the download
-      });
-  }
-
-  viewPdfcard(data: any, event: MouseEvent) {
-    event.preventDefault();
-
-    this.vehicleService.downloadPdfcard(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const mimeType = data.type || 'application/octet-stream';
-      const extension = this.getExtensionFromMimeType(mimeType);
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const fileName = `operating_card_${timestamp}.${extension}`;
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfcard(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = fileName; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_Operating_Card.pdf`;
+      link.click();
     });
   }
 
   viewPdfmpvi(data: any, event: MouseEvent) {
     event.preventDefault();
-
-    this.vehicleService.downloadPdfmpvi(data.id).subscribe((data: Blob) => {
-      console.log(data);
-      const mimeType = data.type || 'application/octet-stream';
-      const extension = this.getExtensionFromMimeType(mimeType);
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const fileName = `mpvi_${timestamp}.${extension}`;
-      const fileURL = URL.createObjectURL(data); // Create a URL for the Blob
+    this.vehicleService.downloadPdfmpvi(data.id).subscribe((blob: Blob) => {
+      const fileURL = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = fileURL; // Set the URL to the Blob
-      link.download = fileName; // Set a default file name for the download
-      link.click(); // Trigger the download
+      link.href = fileURL;
+      link.download = `${data.plate_number || 'vehicle'}_MPVI.pdf`;
+      link.click();
     });
   }
 

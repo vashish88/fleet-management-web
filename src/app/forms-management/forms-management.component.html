@@ -48,14 +48,19 @@
             <td>{{ form.file_name }}</td>
             <td>
               <button
-                style="margin-right: 20px"
+                title="View this form"
+                class="btn btn-sm btn-outline-primary me-2"
+                (click)="viewForm(form)"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+              <button
                 title="Download this form"
-                class="btn btn-sm btn-outline-primary"
+                class="btn btn-sm btn-outline-primary me-2"
                 (click)="downloadForm(form)"
               >
                 <i class="fas fa-file-download"></i>
               </button>
-
               <button
                 title="Delete this form"
                 class="btn btn-sm btn-outline-primary"
